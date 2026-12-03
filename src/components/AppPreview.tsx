@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { Activity, LineChart, Maximize2, X } from "lucide-react";
+import { Activity, LineChart, Maximize2, NotebookPen, X } from "lucide-react";
 
-type ScreenshotId = "deep-dive" | "screener";
+declare const __AVAILABLE_SCREENSHOTS__: string[];
+
+type ScreenshotId = "deep-dive" | "screener" | "notepad";
 
 interface ScreenshotItem {
   id: ScreenshotId;
+  filename: string;
   label: string;
   shortLabel: string;
   market: string;
@@ -14,9 +17,10 @@ interface ScreenshotItem {
   icon: React.ComponentType<{ className?: string }>;
 }
 
-const SCREENSHOTS: ScreenshotItem[] = [
+const ALL_SCREENSHOTS: ScreenshotItem[] = [
   {
     id: "deep-dive",
+    filename: "deep-dive.png",
     label: "Deep Dive · US (LLY)",
     shortLabel: "Deep Dive — US Market",
     market: "US · Fidelity",
@@ -28,6 +32,7 @@ const SCREENSHOTS: ScreenshotItem[] = [
   },
   {
     id: "screener",
+    filename: "screener.png",
     label: "Screener · India (Nifty 200)",
     shortLabel: "Screener — India NSE",
     market: "India · ICICI Direct",
@@ -37,14 +42,42 @@ const SCREENSHOTS: ScreenshotItem[] = [
       "NSE sectoral leadership matrix, Nifty 50 25-day macro distribution status, and Stage 2 leaders across the Nifty 200 universe.",
     icon: Activity,
   },
+  {
+    id: "notepad",
+    filename: "notepad.png",
+    label: "Notepad · Local Notes",
+    shortLabel: "Notepad — Research Notes",
+    market: "Local · US & India",
+    src: "/screenshots/notepad.png",
+    windowTitle: "Frogger — Notepad · Research Theses & Trade Notes",
+    caption:
+      "Capture ticker theses, weekly market notes, setup checklists, and post-trade reflections locally right inside the left sidebar.",
+    icon: NotebookPen,
+  },
 ];
 
+const availableSet = new Set(
+  typeof __AVAILABLE_SCREENSHOTS__ !== "undefined"
+    ? __AVAILABLE_SCREENSHOTS__
+    : ["deep-dive.png", "screener.png"]
+);
+
+const SCREENSHOTS = ALL_SCREENSHOTS.filter((item) =>
+  availableSet.has(item.filename)
+);
+
+const ACTIVE_SCREENSHOTS =
+  SCREENSHOTS.length > 0 ? SCREENSHOTS : ALL_SCREENSHOTS.slice(0, 2);
+
 export const AppPreview: React.FC = () => {
-  const [activeId, setActiveId] = useState<ScreenshotId>("deep-dive");
+  const [activeId, setActiveId] = useState<ScreenshotId>(
+    ACTIVE_SCREENSHOTS[0].id
+  );
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const current =
-    SCREENSHOTS.find((item) => item.id === activeId) ?? SCREENSHOTS[0];
+    ACTIVE_SCREENSHOTS.find((item) => item.id === activeId) ??
+    ACTIVE_SCREENSHOTS[0];
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -57,11 +90,14 @@ export const AppPreview: React.FC = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightboxOpen]);
 
+  const thumbGridCols =
+    ACTIVE_SCREENSHOTS.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
+
   return (
     <div className="mx-auto mt-12 max-w-5xl">
       {/* Interactive screenshot switcher pills */}
       <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
-        {SCREENSHOTS.map((shot) => {
+        {ACTIVE_SCREENSHOTS.map((shot) => {
           const Icon = shot.icon;
           const isActive = shot.id === activeId;
           return (
@@ -138,9 +174,9 @@ export const AppPreview: React.FC = () => {
         {current.caption}
       </p>
 
-      {/* Dual-market screenshot thumbnails */}
-      <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-        {SCREENSHOTS.map((shot) => {
+      {/* Screenshot thumbnails */}
+      <div className={`mt-5 grid grid-cols-1 ${thumbGridCols} gap-4 text-left`}>
+        {ACTIVE_SCREENSHOTS.map((shot) => {
           const isActive = shot.id === activeId;
           return (
             <button

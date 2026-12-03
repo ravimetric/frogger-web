@@ -14,6 +14,7 @@ import {
   Layers,
   LayoutDashboard,
   LineChart,
+  NotebookPen,
   PackageOpen,
   Settings,
   ShieldCheck,
@@ -22,8 +23,9 @@ import {
 } from "lucide-react";
 import { AppPreview } from "./components/AppPreview";
 
+const APP_VERSION = "v1.1.0";
 const DOWNLOAD_URL =
-  "https://github.com/ravimetric/frogger-web/releases/download/v1.0.0/Frogger.zip";
+  "https://github.com/ravimetric/frogger-web/releases/download/v1.1.0/Frogger.zip";
 const XATTR_COMMAND = "xattr -cr /Applications/Frogger.app";
 
 const APP_VIEWS = [
@@ -66,6 +68,14 @@ const APP_VIEWS = [
     description:
       "Import local brokerage CSVs from Fidelity or ICICI Direct (including India IPO allotments) for FIFO realized P&L, execution discipline, and post-exit timing review.",
     highlights: ["Fidelity & ICICI Direct", "Lot-Level FIFO P&L", "Post-Exit Timing"],
+  },
+  {
+    name: "Notepad",
+    icon: NotebookPen,
+    badge: "New in v1.1",
+    description:
+      "Keep ticker theses, weekly market commentary, setup checklists, and trade reflections right inside the left sidebar — saved 100% locally alongside your research.",
+    highlights: ["Ticker & Trade Theses", "Weekly Checklists", "100% Local Notes"],
   },
   {
     name: "Settings",
@@ -193,7 +203,7 @@ export default function App() {
             className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
           >
             <a href="#views" className="hover:text-slate-900 transition-colors">
-              6 Views
+              7 Views
             </a>
             <a href="#rules" className="hover:text-slate-900 transition-colors">
               Built-In Rules
@@ -268,7 +278,7 @@ export default function App() {
             </div>
 
             <p className="mt-4 text-xs text-slate-400">
-              Native macOS Desktop App · US (Fidelity) &amp; India (ICICI Direct) ·
+              {APP_VERSION} · Native macOS Desktop App · US (Fidelity) &amp; India (ICICI Direct) ·
               No cloud login or subscription
             </p>
 
@@ -277,7 +287,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 2. The 6 Views Section */}
+        {/* 2. The 7 Views Section */}
         <section
           id="views"
           className="border-t border-slate-200/75 bg-slate-50/60 py-20 sm:py-24"
@@ -289,11 +299,12 @@ export default function App() {
                   Workspace Architecture
                 </p>
                 <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-                  Six focused views from macro scan to post-trade audit
+                  Seven focused views from macro scan to post-trade audit
                 </h2>
                 <p className="mt-3 text-base text-slate-600 leading-relaxed">
-                  Everything you need for disciplined weekly research and daily
-                  execution — built with dual-market support out of the box.
+                  Everything you need for disciplined weekly research, personal
+                  notes, and daily execution — built with dual-market support
+                  out of the box.
                 </p>
               </div>
 
@@ -310,20 +321,30 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {APP_VIEWS.map((view) => {
+            <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
+              {APP_VIEWS.map((view, index) => {
                 const Icon = view.icon;
+                // 3 cards across top row, then 2 + 2 across lower rows for clean symmetry
+                const colSpan =
+                  index < 3 ? "lg:col-span-4" : "lg:col-span-6";
+                const isNew = view.badge.startsWith("New");
                 return (
                   <article
                     key={view.name}
-                    className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300/80 hover:shadow-soft"
+                    className={`${colSpan} group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300/80 hover:shadow-soft`}
                   >
                     <div>
                       <div className="flex items-center justify-between">
                         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+                        <span
+                          className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                            isNew
+                              ? "bg-brand-50 text-brand-700 font-semibold ring-1 ring-inset ring-brand-200/80"
+                              : "bg-slate-100 text-slate-600"
+                          }`}
+                        >
                           {view.badge}
                         </span>
                       </div>
