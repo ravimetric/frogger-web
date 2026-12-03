@@ -22,7 +22,8 @@ import {
 } from "lucide-react";
 import { AppPreview } from "./components/AppPreview";
 
-const DOWNLOAD_URL = "#download-link";
+const DOWNLOAD_URL =
+  "https://github.com/ravimetric/frogger-web/releases/download/v1.0.0/Frogger.zip";
 const XATTR_COMMAND = "xattr -cr /Applications/Frogger.app";
 
 const APP_VIEWS = [
