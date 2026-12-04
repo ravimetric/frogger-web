@@ -31,7 +31,7 @@ const ALL_SCREENSHOTS: ScreenshotItem[] = [
     src: `/screenshots/deep-dive.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — Deep Dive · Eli Lilly (LLY) · US Market",
     caption:
-      "Single-ticker 30W stage analysis, $250 risk sizing, Mansfield RS, 10-year historical returns, and SPY 25-day macro regime.",
+      "Composite action verdict, 1-row signal checklist, $250 risk sizing, 10-year valuation Z-score, Mansfield RS, and tabbed Setup & Macro charts.",
     icon: LineChart,
   },
   {
@@ -43,19 +43,19 @@ const ALL_SCREENSHOTS: ScreenshotItem[] = [
     src: `/screenshots/screener.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — India Screener · NSE Sector Rotation & Nifty 200",
     caption:
-      "NSE sectoral leadership matrix, Nifty 50 25-day macro distribution status, and Stage 2 leaders across the Nifty 200 universe.",
+      "Interactive NSE sector rotation matrix with Stage Age, Nifty 50 Follow-Through Day status, and Actionable Long breakouts and pullbacks.",
     icon: Activity,
   },
   {
     id: "notepad",
     filename: "notepad.png",
-    label: "Notepad · Local Notes",
-    shortLabel: "Notepad — Research Notes",
+    label: "Notepad · Trading Journal",
+    shortLabel: "Notepad — Rules & Notes",
     market: "Local · US & India",
     src: `/screenshots/notepad.png?v=${ASSET_VERSION}`,
-    windowTitle: "Frogger — Notepad · Research Theses & Trade Notes",
+    windowTitle: "Frogger — Notepad · Rules, Lessons & Watchlist Notes",
     caption:
-      "Capture ticker theses, weekly market notes, setup checklists, and post-trade reflections locally right inside the left sidebar.",
+      "Dedicated 3-column journal for Rules, Lessons, and Watchlist notes — isolated per market, auto-saved locally, with rich formatting and Markdown export.",
     icon: NotebookPen,
   },
 ];

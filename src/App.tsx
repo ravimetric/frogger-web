@@ -36,101 +36,101 @@ const APP_VIEWS = [
   {
     name: "Dashboard",
     icon: LayoutDashboard,
-    badge: "Portfolio & Macro",
+    badge: "Portfolio & Risk",
     description:
-      "Track portfolio growth, True NAV, asset allocation, active positions, and benchmark comparisons — in USD for Fidelity or ₹ vs. Nifty 50 for ICICI Direct.",
-    highlights: ["True NAV & TWR Curve", "US & India Portfolios", "Active Exposure"],
+      "Track portfolio growth, True NAV, open stop risk, and an Action Queue for positions needing attention — with Stage (Age), Mansfield RS, Profit-Lock stop ratchets, and benchmark comparisons in USD (Fidelity) or ₹ vs. Nifty 50 (ICICI Direct).",
+    highlights: ["True NAV & Action Queue", "Profit-Lock Stop Ratchets", "US & India Portfolios"],
   },
   {
     name: "Screener",
     icon: Activity,
     badge: "Discovery",
     description:
-      "Scan 11-sector rotation leadership and surface high-momentum Stage 2 breakout setups across US equities, ETFs, and India NSE Nifty 200 universes.",
-    highlights: ["11-Sector Relative Rank", "Multi-Horizon Filters", "NSE Nifty 200 Ready"],
+      "Scan interactive sector rotation matrices (with Stage Age and click-to-filter) and surface decision-ready Breakouts, Pullbacks & Tight Bases, and US Short Breakdowns across US equities, ETFs, and India NSE Nifty 200.",
+    highlights: ["Actionable Long & Short Buckets", "Click-to-Filter Sectors", "NSE Nifty 200 Long-Only"],
   },
   {
     name: "Watchlist",
     icon: Bookmark,
-    badge: "Monitoring",
+    badge: "Monitoring & Radar",
     description:
-      "Unified diagnostics for every tracked stock and ETF with live Weinstein stage badges, Mansfield RS scores, volume surges, and actionable setup filters.",
-    highlights: ["Stage Health Tags", "Mansfield RS Sort", "Custom Lists"],
+      "Pair custom watchlists with a strictly technical Market Radar (5-day risers/fallers and unusual volume), 5D movers strip, 1-click technical presets, and unified buy/hold/avoid/short verdicts.",
+    highlights: ["Technical Market Radar", "1-Click Setup Presets", "5-Day Movers & Volume"],
   },
   {
     name: "Deep Dive",
     icon: LineChart,
     badge: "Single Ticker",
     description:
-      "Full technical workstation for any US or NSE symbol: weekly 30W SMA stage structure, daily GMMA ribbons, Darvas Box stops, and $ / ₹ position risk sizing.",
-    highlights: ["Weekly & Daily Charts", "ATR & Stop Sizing", "Darvas Box Levels"],
+      "Full technical workstation for any US or NSE symbol: composite action verdict, 1-row signal checklist, $ / ₹ risk sizing, and multi-tab charts for Setup & Timing (Stage / Darvas / GMMA) and 10-Year Macro & Valuation Z-Score.",
+    highlights: ["Composite Action Verdict", "Setup & 10Y Valuation Tabs", "Darvas Box & ATR Sizing"],
   },
   {
-    name: "Trade Analysis",
+    name: "Trade Audit",
     icon: ClipboardCheck,
-    badge: "Review & Audit",
+    badge: "Calendar-Month Audit",
     description:
-      "Import local brokerage CSVs from Fidelity or ICICI Direct (including India IPO allotments) for FIFO realized P&L, execution discipline, and post-exit timing review.",
-    highlights: ["Fidelity & ICICI Direct", "Lot-Level FIFO P&L", "Post-Exit Timing"],
+      "Import local Fidelity or ICICI Direct CSVs for calendar-month FIFO audits, a 4-card Tactical campaign KPI strip (win rate, payoff ratio, expectancy, profit factor), and a split-adjusted Post-Exit Timing Matrix.",
+    highlights: ["Calendar-Month FIFO Audit", "Campaign KPI & Expectancy", "Post-Exit Timing Matrix"],
   },
   {
     name: "Notepad",
     icon: NotebookPen,
-    badge: "New in v1.1",
+    badge: "Trading Journal",
     description:
-      "Keep ticker theses, weekly market commentary, setup checklists, and trade reflections right inside the left sidebar — saved 100% locally alongside your research.",
-    highlights: ["Ticker & Trade Theses", "Weekly Checklists", "100% Local Notes"],
+      "Dedicated 3-column journal for Rules, Lessons, and Watchlist notes — isolated per market (US & India), auto-saved locally with rich formatting, timestamps, and one-click Markdown export.",
+    highlights: ["Rules, Lessons & Watchlist", "Isolated US & India Notes", "Auto-Save & .md Export"],
   },
   {
     name: "Settings",
     icon: Settings,
     badge: "Configuration",
     description:
-      "Configure risk-per-trade rules, target allocations, custom watchlists, screener thresholds, cash-flow logs, and instant switching between US and India markets.",
-    highlights: ["US / India Market Toggle", "Risk & Sizing Rules", "Local CSV Paths"],
+      "Configure risk-per-trade and max loss caps, target allocations, Screener and Audit thresholds, start dates, inline cash-flow logs, and instant US (Long & Short) / India (Long-Only) switching.",
+    highlights: ["US / India Market Toggle", "Risk & Max-Loss Controls", "Screener & Audit Rules"],
   },
 ];
 
 const BUILT_IN_RULES = [
   {
-    title: "Stan Weinstein Stage Analysis",
-    tag: "30W SMA & Mansfield RS",
+    title: "Unified Stage & Composite Action Engine",
+    tag: "30W/10W SMA & Mansfield RS",
     icon: TrendingUp,
     summary:
-      "Automatically classifies every stock and ETF into Stage 1 (Basing), Stage 2 (Advancing), Stage 3 (Topping), or Stage 4 (Declining) using 30-week SMA slope and Mansfield Relative Strength versus the benchmark.",
-    metrics: ["30-Week SMA Slope", "Mansfield RS Zero-Line", "Stage 2A / 2B Flags"],
+      "Classifies every stock and ETF with 30W & 10W SMA slopes, Weinstein stage age, Mansfield RS zero-crosses, and 10-year log-regression Z-Score into consistent buy/hold/avoid/short verdicts across every view.",
+    metrics: ["30W & 10W Stage Age", "Mansfield RS & Crosses", "10-Yr Log Z-Score"],
   },
   {
     title: "William O'Neil 25-Day Macro Regime",
-    tag: "Distribution Days",
+    tag: "Distribution & FTD",
     icon: ShieldCheck,
     summary:
-      "Tracks institutional selling via rolling 25-session Distribution Days on major indices to classify market posture, tighten stops, or scale cash exposure before drawdowns compound.",
-    metrics: ["Rolling 25-Day Window", "Volume-Confirmed Drops", "Regime Posture Gauge"],
+      "Tracks rolling 25-session Distribution Days and Follow-Through Day (FTD) reversals on SPY and Nifty 50 (with volume-reliability safeguards) to adapt market posture and sizing before drawdowns compound.",
+    metrics: ["25-Day Distribution Count", "Follow-Through Day Logic", "SPY & Nifty 50 Regimes"],
   },
   {
-    title: "11-Sector Rotation",
-    tag: "Leadership & Breadth",
+    title: "Interactive Sector Rotation",
+    tag: "Leadership & Stage Age",
     icon: Compass,
     summary:
-      "Ranks all 11 GICS US sectors (and NSE sectoral indices) by relative strength and trend health so your capital stays aligned with leading institutional flows instead of lagging groups.",
-    metrics: ["11 GICS Sectors", "Relative Strength Rank", "Rotation Momentum"],
+      "Ranks US GICS sectors and NSE sectoral indices by relative strength, trend slope, and Stage (Age) with click-to-filter tables so capital stays aligned with institutional leadership.",
+    metrics: ["US GICS & NSE Sectors", "Stage (Age) Tracking", "Click-to-Filter Matrix"],
   },
   {
-    title: "Daily GMMA & Darvas Box Triggers",
-    tag: "Entries & Trailing Stops",
+    title: "GMMA, Darvas Box & Profit-Lock Stops",
+    tag: "Entries & Risk Ratchets",
     icon: Layers,
     summary:
-      "Combines Guppy Multiple Moving Average (short trader vs. long investor EMA ribbons) compression and expansion with crisp Darvas Box breakout ceilings and trailing stop floors.",
-    metrics: ["Short / Long EMA Ribbons", "Box High Breakouts", "Objective Trailing Floors"],
+      "Pairs daily Guppy EMA ribbons and conditional Darvas Boxes with standardized 14D ATR% sizing, max-loss-capped initial stops, and peak/trough Profit-Lock trailing ratchets.",
+    metrics: ["Daily GMMA Ribbons", "Conditional Darvas Boxes", "Peak Profit-Lock Stops"],
   },
   {
-    title: "FIFO & Time-Weighted Return (TWR) Math",
+    title: "Calendar-Month FIFO, TWR & Campaign Audit",
     tag: "Institutional Accounting",
     icon: Calculator,
     summary:
-      "Computes exact First-In, First-Out realized gains and cost basis directly from your local Fidelity or ICICI Direct trade logs, paired with cash-flow-adjusted TWR for true benchmark comparisons.",
-    metrics: ["Strict Lot-Level FIFO", "Deposit-Neutral TWR", "Benchmark Alpha Audit"],
+      "Computes strict lot-level FIFO P&L and cash-flow-adjusted TWR from local Fidelity or ICICI Direct CSVs, paired with calendar-month campaign expectancy and split-adjusted post-exit timing.",
+    metrics: ["Lot-Level FIFO & TWR", "Campaign Payoff & Expectancy", "Post-Exit Timing Matrix"],
   },
 ];
 
@@ -316,11 +316,11 @@ export default function App() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
                   <Globe className="h-3.5 w-3.5 text-brand-500" />
-                  US · Fidelity ($)
+                  US · Fidelity ($) · Long &amp; Short
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
                   <Globe className="h-3.5 w-3.5 text-brand-500" />
-                  India · ICICI Direct (₹)
+                  India · ICICI Direct (₹) · Long-Only
                 </span>
               </div>
             </div>
@@ -331,7 +331,6 @@ export default function App() {
                 // 3 cards across top row, then 2 + 2 across lower rows for clean symmetry
                 const colSpan =
                   index < 3 ? "lg:col-span-4" : "lg:col-span-6";
-                const isNew = view.badge.startsWith("New");
                 return (
                   <article
                     key={view.name}
@@ -342,13 +341,7 @@ export default function App() {
                         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <span
-                          className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
-                            isNew
-                              ? "bg-brand-50 text-brand-700 font-semibold ring-1 ring-inset ring-brand-200/80"
-                              : "bg-slate-100 text-slate-600"
-                          }`}
-                        >
+                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
                           {view.badge}
                         </span>
                       </div>
