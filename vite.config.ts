@@ -13,9 +13,25 @@ function getAvailableScreenshots(): string[] {
     .filter((file) => /\.(png|jpe?g|webp)$/i.test(file));
 }
 
+function getAppVersion(): string {
+  const pkgPath = path.resolve(process.cwd(), "package.json");
+  if (!fs.existsSync(pkgPath)) {
+    return "1.2.0";
+  }
+  try {
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8")) as {
+      version?: string;
+    };
+    return pkg.version ?? "1.2.0";
+  } catch {
+    return "1.2.0";
+  }
+}
+
 export default defineConfig({
   plugins: [react()],
   define: {
+    __APP_VERSION__: JSON.stringify(getAppVersion()),
     __AVAILABLE_SCREENSHOTS__: JSON.stringify(getAvailableScreenshots()),
   },
   build: {

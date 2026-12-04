@@ -23,9 +23,13 @@ import {
 } from "lucide-react";
 import { AppPreview } from "./components/AppPreview";
 
-const APP_VERSION = "v1.1.0";
-const DOWNLOAD_URL =
-  "https://github.com/ravimetric/frogger-web/releases/download/v1.1.0/Frogger.zip";
+declare const __APP_VERSION__: string;
+
+const ASSET_VERSION =
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.2.0";
+const APP_VERSION = `v${ASSET_VERSION}`;
+const DOWNLOAD_URL = `https://github.com/ravimetric/frogger-web/releases/download/${APP_VERSION}/Frogger.zip`;
+const ICON_SRC = `/frogger-icon.png?v=${ASSET_VERSION}`;
 const XATTR_COMMAND = "xattr -cr /Applications/Frogger.app";
 
 const APP_VIEWS = [
@@ -184,7 +188,7 @@ export default function App() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="#" className="flex items-center gap-2.5 group">
             <img
-              src="/frogger-icon.png"
+              src={ICON_SRC}
               alt="Frogger Logo"
               className="h-9 w-9 object-contain drop-shadow-sm transition-transform group-hover:scale-105"
             />
@@ -238,7 +242,7 @@ export default function App() {
             {/* Hero Logo & App Name */}
             <div className="mt-7 flex flex-col items-center justify-center gap-3">
               <img
-                src="/frogger-icon.png"
+                src={ICON_SRC}
                 alt="Frogger macOS App Icon"
                 className="h-24 w-24 sm:h-28 sm:w-28 object-contain drop-shadow-[0_12px_24px_rgba(15,23,42,0.14)]"
               />
@@ -532,7 +536,7 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:text-left sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5">
             <img
-              src="/frogger-icon.png"
+              src={ICON_SRC}
               alt="Frogger"
               className="h-7 w-7 object-contain"
             />

@@ -2,6 +2,10 @@ import React, { useEffect, useState } from "react";
 import { Activity, LineChart, Maximize2, NotebookPen, X } from "lucide-react";
 
 declare const __AVAILABLE_SCREENSHOTS__: string[];
+declare const __APP_VERSION__: string;
+
+const ASSET_VERSION =
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.2.0";
 
 type ScreenshotId = "deep-dive" | "screener" | "notepad";
 
@@ -24,7 +28,7 @@ const ALL_SCREENSHOTS: ScreenshotItem[] = [
     label: "Deep Dive · US (LLY)",
     shortLabel: "Deep Dive — US Market",
     market: "US · Fidelity",
-    src: "/screenshots/deep-dive.png",
+    src: `/screenshots/deep-dive.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — Deep Dive · Eli Lilly (LLY) · US Market",
     caption:
       "Single-ticker 30W stage analysis, $250 risk sizing, Mansfield RS, 10-year historical returns, and SPY 25-day macro regime.",
@@ -36,7 +40,7 @@ const ALL_SCREENSHOTS: ScreenshotItem[] = [
     label: "Screener · India (Nifty 200)",
     shortLabel: "Screener — India NSE",
     market: "India · ICICI Direct",
-    src: "/screenshots/screener.png",
+    src: `/screenshots/screener.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — India Screener · NSE Sector Rotation & Nifty 200",
     caption:
       "NSE sectoral leadership matrix, Nifty 50 25-day macro distribution status, and Stage 2 leaders across the Nifty 200 universe.",
@@ -48,7 +52,7 @@ const ALL_SCREENSHOTS: ScreenshotItem[] = [
     label: "Notepad · Local Notes",
     shortLabel: "Notepad — Research Notes",
     market: "Local · US & India",
-    src: "/screenshots/notepad.png",
+    src: `/screenshots/notepad.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — Notepad · Research Theses & Trade Notes",
     caption:
       "Capture ticker theses, weekly market notes, setup checklists, and post-trade reflections locally right inside the left sidebar.",
