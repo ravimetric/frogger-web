@@ -14,9 +14,11 @@ import {
   Layers,
   LayoutDashboard,
   LineChart,
+  Monitor,
   NotebookPen,
   PackageOpen,
   Settings,
+  ShieldAlert,
   ShieldCheck,
   Terminal,
   TrendingUp,
@@ -28,9 +30,45 @@ declare const __APP_VERSION__: string;
 const ASSET_VERSION =
   typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.2.0";
 const APP_VERSION = `v${ASSET_VERSION}`;
-const DOWNLOAD_URL = `https://github.com/ravimetric/frogger-web/releases/download/${APP_VERSION}/Frogger.zip`;
+const RELEASE_BASE_URL = `https://github.com/ravimetric/frogger-web/releases/download/${APP_VERSION}`;
+const MAC_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Frogger.zip`;
+const WIN_INSTALLER_URL = `${RELEASE_BASE_URL}/Frogger-Setup-x64.exe`;
+const WIN_PORTABLE_URL = `${RELEASE_BASE_URL}/Frogger-Windows-x64.zip`;
 const ICON_SRC = `/frogger-icon.png?v=${ASSET_VERSION}`;
 const XATTR_COMMAND = "xattr -cr /Applications/Frogger.app";
+
+type Platform = "mac" | "windows";
+
+function detectPlatform(): Platform {
+  if (typeof navigator === "undefined") return "mac";
+  return /Windows/i.test(navigator.userAgent) ? "windows" : "mac";
+}
+
+function AppleIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+    </svg>
+  );
+}
+
+function WindowsIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M3 5.557L10.355 4.5v7.043H3V5.557zm8.248-1.186L21 3v8.543h-9.752V4.371zM3 12.457h7.355v7.043L3 18.443v-5.986zm8.248 0H21V21l-9.752-1.371v-7.172z" />
+    </svg>
+  );
+}
 
 const APP_VIEWS = [
   {
@@ -134,7 +172,7 @@ const BUILT_IN_RULES = [
   },
 ];
 
-const SETUP_STEPS = [
+const MAC_SETUP_STEPS = [
   {
     step: "01",
     title: "Unzip the download",
@@ -158,8 +196,39 @@ const SETUP_STEPS = [
   },
 ];
 
+const WINDOWS_SETUP_STEPS = [
+  {
+    step: "01",
+    title: "Download the installer",
+    icon: ArrowDownToLine,
+    description:
+      "Download Frogger-Setup-x64.exe from the button above (or use the portable Frogger-Windows-x64.zip below if you prefer no installer).",
+  },
+  {
+    step: "02",
+    title: "Approve SmartScreen once",
+    icon: ShieldAlert,
+    description:
+      "Because Frogger is an independent, unsigned desktop app, Windows Defender SmartScreen will prompt on first run. Click “More info”, then “Run anyway”.",
+  },
+  {
+    step: "03",
+    title: "Install and launch",
+    icon: Monitor,
+    description:
+      "Finish the quick setup wizard and launch Frogger from the Start Menu or Desktop shortcut. All data stays 100% local on your PC.",
+  },
+];
+
 export default function App() {
   const [copied, setCopied] = useState(false);
+  const [detectedPlatform] = useState<Platform>(detectPlatform);
+  const [setupPlatform, setSetupPlatform] = useState<Platform>(detectPlatform);
+
+  const primaryDownloadUrl =
+    detectedPlatform === "windows" ? WIN_INSTALLER_URL : MAC_DOWNLOAD_URL;
+  const activeSetupSteps =
+    setupPlatform === "mac" ? MAC_SETUP_STEPS : WINDOWS_SETUP_STEPS;
 
   const handleCopyCommand = async () => {
     try {
@@ -213,12 +282,12 @@ export default function App() {
               Built-In Rules
             </a>
             <a href="#setup" className="hover:text-slate-900 transition-colors">
-              Mac Setup
+              Setup Guide
             </a>
           </nav>
 
           <a
-            href={DOWNLOAD_URL}
+            href={primaryDownloadUrl}
             className="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-brand-600 transition-colors"
           >
             <ArrowDownToLine className="h-4 w-4" />
@@ -235,7 +304,7 @@ export default function App() {
             <div className="inline-flex items-center gap-2 rounded-full border border-brand-200/80 bg-brand-50/70 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-brand-700 shadow-sm">
               <ShieldCheck className="h-4 w-4 shrink-0 text-brand-500" />
               <span>
-                100% Local on macOS — Your brokerage data never leaves your Mac
+                100% Local on macOS &amp; Windows — Your brokerage data never leaves your computer
               </span>
             </div>
 
@@ -243,7 +312,7 @@ export default function App() {
             <div className="mt-7 flex flex-col items-center justify-center gap-3">
               <img
                 src={ICON_SRC}
-                alt="Frogger macOS App Icon"
+                alt="Frogger Desktop App Icon"
                 className="h-24 w-24 sm:h-28 sm:w-28 object-contain drop-shadow-[0_12px_24px_rgba(15,23,42,0.14)]"
               />
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900">
@@ -259,30 +328,66 @@ export default function App() {
               Stock &amp; ETF Research, Portfolio Dashboard, &amp; Trading Review
             </p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Primary & Secondary Download CTAs */}
             <div
               id="download-link"
               className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5"
             >
-              <a
-                href={DOWNLOAD_URL}
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-brand-500 px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-cta hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
-              >
-                <ArrowDownToLine className="h-5 w-5" />
-                <span>Download for Mac (.zip)</span>
-              </a>
+              {(detectedPlatform === "windows"
+                ? (["windows", "mac"] as const)
+                : (["mac", "windows"] as const)
+              ).map((platform, index) => {
+                const isPrimary = index === 0;
+                const isMac = platform === "mac";
+                return (
+                  <a
+                    key={platform}
+                    href={isMac ? MAC_DOWNLOAD_URL : WIN_INSTALLER_URL}
+                    onClick={() => setSetupPlatform(platform)}
+                    className={
+                      isPrimary
+                        ? "inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-brand-500 px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-cta hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
+                        : "inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-slate-800 shadow-sm hover:border-brand-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
+                    }
+                  >
+                    {isMac ? (
+                      <AppleIcon className="h-4 w-4 shrink-0" />
+                    ) : (
+                      <WindowsIcon className="h-4 w-4 shrink-0" />
+                    )}
+                    <span>
+                      {isMac
+                        ? "Download for Mac (.zip)"
+                        : "Download for Windows (.exe)"}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
 
+            {/* Subtle Portable Fallback & Setup Link */}
+            <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-500">
+              <a
+                href={WIN_PORTABLE_URL}
+                onClick={() => setSetupPlatform("windows")}
+                className="underline decoration-slate-300 underline-offset-4 hover:text-slate-800 hover:decoration-slate-500 transition-colors"
+              >
+                Windows Portable (.zip)
+              </a>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
               <a
                 href="#setup"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-sm sm:text-base font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-colors"
+                className="inline-flex items-center gap-1 hover:text-slate-800 transition-colors"
               >
-                <span>Quick Mac Setup</span>
-                <ArrowUpRight className="h-4 w-4 text-slate-400" />
+                <span>Quick Setup Guide</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
               </a>
             </div>
 
             <p className="mt-4 text-xs text-slate-400">
-              {APP_VERSION} · Native macOS Desktop App · US (Fidelity) &amp; India (ICICI Direct) ·
+              {APP_VERSION} · macOS &amp; Windows (64-bit) Desktop App · US (Fidelity) &amp; India (ICICI Direct) ·
               No cloud login or subscription
             </p>
 
@@ -383,7 +488,7 @@ export default function App() {
               </h2>
               <p className="mt-3 text-base text-slate-600 leading-relaxed">
                 Proven trend-following, macro risk, and portfolio accounting
-                frameworks computed automatically on your Mac.
+                frameworks computed automatically on your computer.
               </p>
             </div>
 
@@ -435,7 +540,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4. Quick Mac Setup Guide Section */}
+        {/* 4. Quick Setup Guide Section */}
         <section
           id="setup"
           className="subtle-grid border-t border-slate-200/75 bg-slate-50/80 py-20 sm:py-24"
@@ -443,22 +548,58 @@ export default function App() {
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto">
               <p className="text-xs font-semibold uppercase tracking-widest text-brand-600">
-                Quick Mac Setup Guide
+                Quick Setup Guide
               </p>
               <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
                 Up and running in under a minute
               </h2>
               <p className="mt-3 text-base text-slate-600">
-                Three quick steps to install Frogger locally on macOS.
+                Three quick steps to install Frogger locally on macOS or Windows.
               </p>
+
+              {/* OS Switcher Tabs */}
+              <div
+                role="tablist"
+                aria-label="Choose operating system"
+                className="mt-7 inline-flex items-center rounded-xl border border-slate-200/90 bg-white p-1 shadow-sm"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={setupPlatform === "mac"}
+                  onClick={() => setSetupPlatform("mac")}
+                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all ${
+                    setupPlatform === "mac"
+                      ? "bg-brand-500 text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <AppleIcon className="h-4 w-4" />
+                  <span>macOS (.zip)</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={setupPlatform === "windows"}
+                  onClick={() => setSetupPlatform("windows")}
+                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all ${
+                    setupPlatform === "windows"
+                      ? "bg-brand-500 text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <WindowsIcon className="h-4 w-4" />
+                  <span>Windows (.exe / .zip)</span>
+                </button>
+              </div>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
-              {SETUP_STEPS.map((item) => {
+            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {activeSetupSteps.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
-                    key={item.step}
+                    key={`${setupPlatform}-${item.step}`}
                     className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm"
                   >
                     <div className="flex items-center justify-between">
@@ -478,48 +619,95 @@ export default function App() {
               })}
             </div>
 
-            {/* One-Click Copy Terminal Bar */}
-            <div className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-soft">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <Terminal className="h-4 w-4 text-brand-500" />
-                  <span>Step 3 — Run once in macOS Terminal</span>
+            {setupPlatform === "mac" ? (
+              /* One-Click Copy Terminal Bar */
+              <div className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-soft">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                    <Terminal className="h-4 w-4 text-brand-500" />
+                    <span>Step 3 — Run once in macOS Terminal</span>
+                  </div>
+                  <span className="text-xs text-slate-400">
+                    Removes the unsigned-app quarantine flag for local launch
+                  </span>
                 </div>
-                <span className="text-xs text-slate-400">
-                  Removes the unsigned-app quarantine flag for local launch
-                </span>
-              </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-                <code className="overflow-x-auto whitespace-nowrap font-mono text-xs sm:text-sm text-slate-800">
-                  <span className="select-none text-slate-400 mr-2">$</span>
-                  {XATTR_COMMAND}
-                </code>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+                  <code className="overflow-x-auto whitespace-nowrap font-mono text-xs sm:text-sm text-slate-800">
+                    <span className="select-none text-slate-400 mr-2">$</span>
+                    {XATTR_COMMAND}
+                  </code>
 
-                <button
-                  type="button"
-                  onClick={handleCopyCommand}
-                  aria-label="Copy Terminal command"
-                  className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
-                    copied
-                      ? "bg-emerald-600 text-white"
-                      : "bg-brand-500 text-white hover:bg-brand-600"
-                  }`}
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyCommand}
+                    aria-label="Copy Terminal command"
+                    className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
+                      copied
+                        ? "bg-emerald-600 text-white"
+                        : "bg-brand-500 text-white hover:bg-brand-600"
+                    }`}
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
-            </div>
+            ) : (
+              /* Windows SmartScreen & Portable ZIP Card */
+              <div className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-soft">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                    <ShieldAlert className="h-4 w-4 text-brand-500" />
+                    <span>Step 2 — First-launch Windows SmartScreen prompt</span>
+                  </div>
+                  <span className="text-xs text-slate-400">
+                    Normal for independent, unsigned Windows apps
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs sm:text-sm text-slate-700">
+                  <span className="rounded-md bg-white px-2.5 py-1 font-medium text-slate-800 ring-1 ring-slate-200/80">
+                    Windows protected your PC
+                  </span>
+                  <span aria-hidden="true" className="text-slate-400">
+                    →
+                  </span>
+                  <span className="rounded-md bg-white px-2.5 py-1 font-medium text-slate-800 ring-1 ring-slate-200/80">
+                    Click &ldquo;More info&rdquo;
+                  </span>
+                  <span aria-hidden="true" className="text-slate-400">
+                    →
+                  </span>
+                  <span className="rounded-md bg-brand-50 px-2.5 py-1 font-semibold text-brand-700 ring-1 ring-brand-200">
+                    Click &ldquo;Run anyway&rdquo;
+                  </span>
+                </div>
+
+                <div className="mt-3.5 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+                  <span>
+                    Prefer no installer or on a restricted PC? Unzip the portable archive anywhere and run{" "}
+                    <code className="font-mono text-slate-700">Frogger.exe</code> directly.
+                  </span>
+                  <a
+                    href={WIN_PORTABLE_URL}
+                    className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700 transition-colors"
+                  >
+                    <ArrowDownToLine className="h-3.5 w-3.5" />
+                    <span>Download Portable (.zip)</span>
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </section>
       </main>
