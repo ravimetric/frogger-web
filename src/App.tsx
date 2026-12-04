@@ -225,8 +225,6 @@ export default function App() {
   const [detectedPlatform] = useState<Platform>(detectPlatform);
   const [setupPlatform, setSetupPlatform] = useState<Platform>(detectPlatform);
 
-  const primaryDownloadUrl =
-    detectedPlatform === "windows" ? WIN_INSTALLER_URL : MAC_DOWNLOAD_URL;
   const activeSetupSteps =
     setupPlatform === "mac" ? MAC_SETUP_STEPS : WINDOWS_SETUP_STEPS;
 
@@ -254,7 +252,7 @@ export default function App() {
     <div className="min-h-screen bg-white text-slate-900">
       {/* Sticky Navbar */}
       <header className="sticky top-0 z-40 border-b border-slate-200/75 bg-white/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-4xl items-center justify-center gap-6 sm:gap-10 px-4 sm:px-6 lg:px-8">
           <a href="#" className="flex items-center gap-2.5 group">
             <img
               src={ICON_SRC}
@@ -271,9 +269,14 @@ export default function App() {
             </div>
           </a>
 
+          <span
+            aria-hidden="true"
+            className="hidden sm:block h-5 w-px bg-slate-200/80"
+          />
+
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+            className="hidden sm:flex items-center gap-6 sm:gap-7 text-sm font-medium text-slate-600"
           >
             <a href="#views" className="hover:text-slate-900 transition-colors">
               7 Views
@@ -285,14 +288,6 @@ export default function App() {
               Setup Guide
             </a>
           </nav>
-
-          <a
-            href={primaryDownloadUrl}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-brand-600 transition-colors"
-          >
-            <ArrowDownToLine className="h-4 w-4" />
-            <span>Download</span>
-          </a>
         </div>
       </header>
 
