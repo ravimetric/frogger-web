@@ -405,11 +405,11 @@ export default function App() {
             href={USER_GUIDE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-brand-200/80 bg-brand-50/70 px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-100/70 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
           >
-            <BookOpen className="h-3.5 w-3.5 text-brand-600" />
+            <BookOpen className="h-3.5 w-3.5 shrink-0" />
             <span>User Guide</span>
-            <span className="rounded bg-white/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-brand-600 ring-1 ring-brand-200/70">
+            <span className="rounded bg-white/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
               PDF
             </span>
           </a>
@@ -418,268 +418,129 @@ export default function App() {
 
       <main>
         {/* 1. Hero Section */}
-        <section className="hero-glow relative overflow-hidden pt-7 pb-14 sm:pt-9 sm:pb-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-8 text-left">
-              {/* Left Column: Brand, Value Prop & Primary Downloads */}
-              <div className="lg:col-span-7">
-                {/* Horizontal Brand Lockup */}
-                <div className="flex items-center gap-3.5 sm:gap-4">
-                  <img
-                    src={ICON_SRC}
-                    alt="Frogger Desktop App Icon"
-                    className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 object-contain drop-shadow-[0_8px_18px_rgba(15,23,42,0.12)]"
-                  />
-                  <div>
-                    <div className="flex flex-wrap items-baseline gap-2.5">
-                      <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-slate-900 leading-none">
-                        Frogger
-                      </h1>
-                      <span className="text-sm sm:text-base font-semibold tracking-tight text-brand-500">
-                        Make the Jump.
-                      </span>
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-500">
-                        {APP_VERSION}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-sm sm:text-base lg:text-lg font-medium text-slate-600 leading-snug">
-                      Stock &amp; ETF Research, Portfolio Dashboard, &amp; Trading Review
-                    </p>
-                  </div>
+        <section className="hero-glow relative overflow-hidden pt-7 pb-14 sm:pt-8 sm:pb-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
+            {/* Compact Centered Brand Lockup */}
+            <div className="inline-flex items-center justify-center gap-3.5 sm:gap-4">
+              <img
+                src={ICON_SRC}
+                alt="Frogger Desktop App Icon"
+                className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 object-contain drop-shadow-[0_8px_18px_rgba(15,23,42,0.12)]"
+              />
+              <div className="text-left">
+                <div className="flex flex-wrap items-baseline gap-2.5">
+                  <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-slate-900 leading-none">
+                    Frogger
+                  </h1>
+                  <span className="text-sm sm:text-base font-semibold tracking-tight text-brand-500">
+                    Make the Jump.
+                  </span>
+                  <span className="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-500">
+                    {APP_VERSION}
+                  </span>
                 </div>
-
-                {/* Inline Trust & Market Strip */}
-                <div className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-brand-700">
-                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-brand-500" />
-                    <span>100% Local — data never leaves your computer</span>
-                  </span>
-                  <span aria-hidden="true" className="text-slate-300">
-                    ·
-                  </span>
-                  <span>US (Fidelity) &amp; India (ICICI Direct)</span>
-                  <span aria-hidden="true" className="text-slate-300">
-                    ·
-                  </span>
-                  <span>Free · No login</span>
-                </div>
-
-                {/* Primary & Secondary Download CTAs */}
-                <div
-                  id="download-link"
-                  className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3"
-                >
-                  {(detectedPlatform === "windows"
-                    ? (["windows", "mac"] as const)
-                    : (["mac", "windows"] as const)
-                  ).map((platform, index) => {
-                    const isPrimary = index === 0;
-                    const isMac = platform === "mac";
-                    return (
-                      <a
-                        key={platform}
-                        href={isMac ? MAC_DOWNLOAD_URL : WIN_INSTALLER_URL}
-                        onClick={() => setSetupPlatform(platform)}
-                        className={
-                          isPrimary
-                            ? "inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white shadow-cta hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
-                            : "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm hover:border-brand-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
-                        }
-                      >
-                        {isMac ? (
-                          <AppleIcon className="h-4 w-4 shrink-0" />
-                        ) : (
-                          <WindowsIcon className="h-4 w-4 shrink-0" />
-                        )}
-                        <span>
-                          {isMac
-                            ? "Download for Mac (.zip)"
-                            : "Download for Windows (.exe)"}
-                        </span>
-                      </a>
-                    );
-                  })}
-                </div>
-
-                {/* Compact Tertiary Links */}
-                <div className="mt-2.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-slate-500">
-                  <a
-                    href={WIN_PORTABLE_URL}
-                    onClick={() => setSetupPlatform("windows")}
-                    className="underline decoration-slate-300 underline-offset-4 hover:text-slate-800 hover:decoration-slate-500 transition-colors"
-                  >
-                    Windows Portable (.zip)
-                  </a>
-                  <span aria-hidden="true" className="text-slate-300">
-                    ·
-                  </span>
-                  <a
-                    href="#resources"
-                    className="hover:text-slate-800 transition-colors"
-                  >
-                    Sample CSVs (.zip) ↓
-                  </a>
-                  <span aria-hidden="true" className="text-slate-300">
-                    ·
-                  </span>
-                  <a
-                    href="#setup"
-                    className="hover:text-slate-800 transition-colors"
-                  >
-                    Full Setup Guide ↓
-                  </a>
-                </div>
+                <p className="mt-1 text-sm sm:text-base lg:text-lg font-medium text-slate-600 leading-snug">
+                  Stock &amp; ETF Research, Portfolio Dashboard, &amp; Trading Review
+                </p>
               </div>
+            </div>
 
-              {/* Right Column: Unified Quick-Start Card (User Guide + Compact First-Launch Note) */}
-              <div className="lg:col-span-5">
-                <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 shadow-soft divide-y divide-slate-100">
-                  {/* Top Half: Featured 4-Page User Guide */}
-                  <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-brand-50/70 via-white to-white px-4 py-3.5">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-white shadow-sm">
-                        <BookOpen className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs sm:text-sm font-bold text-slate-900">
-                          4-Page User Guide
-                        </p>
-                        <p className="truncate text-[11px] sm:text-xs text-slate-500">
-                          CSV setup, 7 tabs &amp; daily workflow
-                        </p>
-                      </div>
-                    </div>
+            {/* Inline Trust & Two-Country Strip */}
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-slate-500">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-brand-700">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-brand-500" />
+                <span>100% Local — your data never leaves your computer</span>
+              </span>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <span>US &amp; India Markets</span>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <span>Free · No login</span>
+            </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <a
-                        href={USER_GUIDE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-slate-800 transition-colors"
-                      >
-                        <span>View PDF</span>
-                        <ArrowUpRight className="h-3 w-3" />
-                      </a>
-                      <a
-                        href={USER_GUIDE_URL}
-                        download="Frogger_User_Guide.pdf"
-                        aria-label="Download User Guide PDF"
-                        title="Download PDF"
-                        className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:border-brand-300 hover:text-slate-900 transition-colors"
-                      >
-                        <ArrowDownToLine className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
-                  </div>
+            {/* 3-Item Horizontal Row: Mac + Windows + Safety Note Box */}
+            <div
+              id="download-link"
+              className="mt-5 flex flex-col md:flex-row items-stretch md:items-center justify-center gap-2.5 sm:gap-3"
+            >
+              {(detectedPlatform === "windows"
+                ? (["windows", "mac"] as const)
+                : (["mac", "windows"] as const)
+              ).map((platform, index) => {
+                const isPrimary = index === 0;
+                const isMac = platform === "mac";
+                return (
+                  <a
+                    key={platform}
+                    href={isMac ? MAC_DOWNLOAD_URL : WIN_INSTALLER_URL}
+                    onClick={() => setSetupPlatform(platform)}
+                    className={
+                      isPrimary
+                        ? "inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white shadow-cta hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
+                        : "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm hover:border-brand-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
+                    }
+                  >
+                    {isMac ? (
+                      <AppleIcon className="h-4 w-4 shrink-0" />
+                    ) : (
+                      <WindowsIcon className="h-4 w-4 shrink-0" />
+                    )}
+                    <span>
+                      {isMac
+                        ? "Download for Mac (.zip)"
+                        : "Download for Windows (.exe)"}
+                    </span>
+                  </a>
+                );
+              })}
 
-                  {/* Bottom Half: Compact First-Launch Safety Note */}
-                  <div className="px-4 py-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-                        <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                        <span>First launch (safe, unsigned app)</span>
-                      </span>
-
-                      <div
-                        role="tablist"
-                        aria-label="Choose operating system for quick install note"
-                        className="inline-flex items-center rounded-lg border border-slate-200/90 bg-slate-50 p-0.5"
-                      >
-                        <button
-                          type="button"
-                          role="tab"
-                          aria-selected={setupPlatform === "mac"}
-                          onClick={() => setSetupPlatform("mac")}
-                          className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold transition-all ${
-                            setupPlatform === "mac"
-                              ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/80"
-                              : "text-slate-500 hover:text-slate-800"
-                          }`}
-                        >
-                          <AppleIcon className="h-3 w-3" />
-                          <span>Mac</span>
-                        </button>
-                        <button
-                          type="button"
-                          role="tab"
-                          aria-selected={setupPlatform === "windows"}
-                          onClick={() => setSetupPlatform("windows")}
-                          className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold transition-all ${
-                            setupPlatform === "windows"
-                              ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/80"
-                              : "text-slate-500 hover:text-slate-800"
-                          }`}
-                        >
-                          <WindowsIcon className="h-3 w-3" />
-                          <span>Win</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
-                      Your OS shows a standard prompt only because Frogger is free and skips paid Apple/Microsoft signing certificates.
-                    </p>
-
-                    <div className="mt-2">
-                      {setupPlatform === "mac" ? (
-                        <>
-                          <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-                            <code className="overflow-x-auto whitespace-nowrap font-mono text-[11px] text-slate-800">
-                              <span className="select-none text-slate-400 mr-1.5">$</span>
-                              {XATTR_COMMAND}
-                            </code>
-                            <button
-                              type="button"
-                              onClick={handleCopyCommand}
-                              aria-label="Copy Terminal command"
-                              className={`inline-flex shrink-0 items-center justify-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold transition-all ${
-                                copied
-                                  ? "bg-emerald-600 text-white"
-                                  : "bg-brand-500 text-white hover:bg-brand-600"
-                              }`}
-                            >
-                              {copied ? (
-                                <>
-                                  <Check className="h-3 w-3" />
-                                  <span>Copied!</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="h-3 w-3" />
-                                  <span>Copy</span>
-                                </>
-                              )}
-                            </button>
-                          </div>
-                          <p className="mt-1.5 text-[11px] text-slate-400">
-                            Unzip → drag to Applications → run once in Terminal.
-                          </p>
-                        </>
-                      ) : (
-                        <>
-                          <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-700">
-                            <span className="font-medium text-slate-600">
-                              SmartScreen →
-                            </span>
-                            <span className="rounded bg-white px-2 py-0.5 font-medium text-slate-800 ring-1 ring-slate-200/80">
-                              More info
-                            </span>
-                            <span aria-hidden="true" className="text-slate-400">
-                              →
-                            </span>
-                            <span className="rounded bg-brand-50 px-2 py-0.5 font-semibold text-brand-700 ring-1 ring-brand-200">
-                              Run anyway
-                            </span>
-                          </div>
-                          <p className="mt-1.5 text-[11px] text-slate-400">
-                            Normal for unsigned Windows apps — or use Portable .zip.
-                          </p>
-                        </>
-                      )}
-                    </div>
-                  </div>
+              {/* 3rd Box: Compact Safety Note (links to full setup instructions below) */}
+              <a
+                href="#setup"
+                className="inline-flex items-center justify-center md:justify-start gap-2.5 rounded-xl border border-emerald-200/90 bg-emerald-50/60 px-4 py-2 text-left hover:border-emerald-300 hover:bg-emerald-50 transition-colors"
+              >
+                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
+                <div>
+                  <span className="block text-xs font-semibold text-slate-800 leading-tight">
+                    Safe, unsigned indie app
+                  </span>
+                  <span className="block text-[11px] text-slate-600 leading-tight">
+                    First-launch OS prompt is normal · Setup ↓
+                  </span>
                 </div>
-              </div>
+              </a>
+            </div>
+
+            {/* Compact Tertiary Links */}
+            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 text-xs text-slate-500">
+              <a
+                href={WIN_PORTABLE_URL}
+                onClick={() => setSetupPlatform("windows")}
+                className="underline decoration-slate-300 underline-offset-4 hover:text-slate-800 hover:decoration-slate-500 transition-colors"
+              >
+                Windows Portable (.zip)
+              </a>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <a
+                href="#resources"
+                className="hover:text-slate-800 transition-colors"
+              >
+                Sample CSVs (.zip) ↓
+              </a>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <a
+                href="#setup"
+                className="hover:text-slate-800 transition-colors"
+              >
+                Full Setup Guide ↓
+              </a>
             </div>
 
             {/* Interactive Screenshot Preview Area */}
