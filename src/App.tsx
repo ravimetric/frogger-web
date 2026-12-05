@@ -195,10 +195,10 @@ const MAC_SETUP_STEPS = [
   },
   {
     step: "03",
-    title: "Run Terminal command once",
-    icon: Terminal,
+    title: "Allow once on first launch",
+    icon: ShieldAlert,
     description:
-      "Because Frogger is an independent, locally built macOS app, clear the download quarantine attribute once in Terminal before your first launch.",
+      "Because Frogger is an independent, unsigned macOS app, approve it once in System Settings or Terminal below before your first launch.",
   },
 ];
 
@@ -733,80 +733,197 @@ export default function App() {
             </div>
 
             {setupPlatform === "mac" ? (
-              /* One-Click Copy Terminal Bar */
+              /* macOS First-Launch Approval (Option 1: System Settings, Option 2: Terminal) */
               <div className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-soft">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <Terminal className="h-4 w-4 text-brand-500" />
-                    <span>Step 3 — Run once in macOS Terminal</span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800">
+                    <ShieldAlert className="h-4 w-4 text-brand-500" />
+                    <span>Step 3 — If macOS says Frogger cannot be opened</span>
                   </div>
                   <span className="text-xs text-slate-400">
-                    Removes the unsigned-app quarantine flag for local launch
+                    One-time approval for unsigned Mac apps
                   </span>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-                  <code className="overflow-x-auto whitespace-nowrap font-mono text-xs sm:text-sm text-slate-800">
-                    <span className="select-none text-slate-400 mr-2">$</span>
-                    {XATTR_COMMAND}
-                  </code>
+                {/* Option 1: System Settings */}
+                <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs sm:text-sm font-semibold text-slate-800">
+                      Option 1 — System Settings
+                    </span>
+                    <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700">
+                      Easiest · No Terminal
+                    </span>
+                  </div>
+                  <ol className="mt-2.5 list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-600">
+                    <li>
+                      Double-click{" "}
+                      <code className="font-mono text-slate-800">Frogger.app</code>
+                      , then click <strong>Done</strong> (or <strong>OK</strong>)
+                      on the macOS warning popup.
+                    </li>
+                    <li>
+                      Open <strong>System Settings → Privacy &amp; Security</strong>.
+                    </li>
+                    <li>
+                      Scroll down to the <strong>Security</strong> section — you&rsquo;ll
+                      see <em>&ldquo;Frogger&rdquo; was blocked</em>.
+                    </li>
+                    <li>
+                      Click <strong>Open Anyway</strong>, enter your Mac password
+                      (or Touch ID), and confirm <strong>Open</strong>.
+                    </li>
+                  </ol>
+                </div>
 
-                  <button
-                    type="button"
-                    onClick={handleCopyCommand}
-                    aria-label="Copy Terminal command"
-                    className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
-                      copied
-                        ? "bg-emerald-600 text-white"
-                        : "bg-brand-500 text-white hover:bg-brand-600"
-                    }`}
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5" />
-                        <span>Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
+                {/* Option 2: Terminal */}
+                <div className="mt-4 rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800">
+                      <Terminal className="h-3.5 w-3.5 text-brand-500" />
+                      <span>
+                        Option 2 — Terminal (or if macOS says &ldquo;damaged&rdquo;)
+                      </span>
+                    </div>
+                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-slate-200/80">
+                      Removes quarantine tag
+                    </span>
+                  </div>
+
+                  <p className="mt-1.5 text-xs text-slate-600">
+                    Assumes{" "}
+                    <code className="font-mono text-slate-800">Frogger.app</code>{" "}
+                    is in Applications (replace the path with{" "}
+                    <code className="font-mono text-slate-800">
+                      ~/Downloads/Frogger.app
+                    </code>{" "}
+                    if it&rsquo;s still in Downloads):
+                  </p>
+
+                  <div className="mt-2.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5">
+                    <code className="overflow-x-auto whitespace-nowrap font-mono text-xs sm:text-sm text-slate-800">
+                      <span className="select-none text-slate-400 mr-2">$</span>
+                      {XATTR_COMMAND}
+                    </code>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyCommand}
+                      aria-label="Copy Terminal command"
+                      className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
+                        copied
+                          ? "bg-emerald-600 text-white"
+                          : "bg-brand-500 text-white hover:bg-brand-600"
+                      }`}
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" />
+                          <span>Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <p className="mt-2 text-xs text-slate-500">
+                    After either option, double-clicking Frogger opens it
+                    normally without any warning.
+                  </p>
                 </div>
               </div>
             ) : (
-              /* Windows SmartScreen & Portable ZIP Card */
+              /* Windows First-Launch Approval (Option 1: SmartScreen, Option 2: File Properties) */
               <div className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-soft">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800">
                     <ShieldAlert className="h-4 w-4 text-brand-500" />
-                    <span>Step 2 — First-launch Windows SmartScreen prompt</span>
+                    <span>Step 2 — If Windows blocks or warns on first launch</span>
                   </div>
                   <span className="text-xs text-slate-400">
-                    Normal for independent, unsigned Windows apps
+                    One-time approval for unsigned Windows apps
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs sm:text-sm text-slate-700">
-                  <span className="rounded-md bg-white px-2.5 py-1 font-medium text-slate-800 ring-1 ring-slate-200/80">
-                    Windows protected your PC
-                  </span>
-                  <span aria-hidden="true" className="text-slate-400">
-                    →
-                  </span>
-                  <span className="rounded-md bg-white px-2.5 py-1 font-medium text-slate-800 ring-1 ring-slate-200/80">
-                    Click &ldquo;More info&rdquo;
-                  </span>
-                  <span aria-hidden="true" className="text-slate-400">
-                    →
-                  </span>
-                  <span className="rounded-md bg-brand-50 px-2.5 py-1 font-semibold text-brand-700 ring-1 ring-brand-200">
-                    Click &ldquo;Run anyway&rdquo;
-                  </span>
+                {/* Option 1: SmartScreen */}
+                <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <span className="text-xs sm:text-sm font-semibold text-slate-800">
+                      Option 1 — SmartScreen prompt
+                    </span>
+                    <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700">
+                      Easiest
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs sm:text-sm text-slate-700">
+                    <span className="rounded-md bg-slate-50 px-2.5 py-1 font-medium text-slate-800 ring-1 ring-slate-200/80">
+                      Windows protected your PC
+                    </span>
+                    <span aria-hidden="true" className="text-slate-400">
+                      →
+                    </span>
+                    <span className="rounded-md bg-slate-50 px-2.5 py-1 font-medium text-slate-800 ring-1 ring-slate-200/80">
+                      Click &ldquo;More info&rdquo;
+                    </span>
+                    <span aria-hidden="true" className="text-slate-400">
+                      →
+                    </span>
+                    <span className="rounded-md bg-brand-50 px-2.5 py-1 font-semibold text-brand-700 ring-1 ring-brand-200">
+                      Click &ldquo;Run anyway&rdquo;
+                    </span>
+                  </div>
+
+                  <p className="mt-2.5 text-xs text-slate-500">
+                    If Edge or Chrome warns that the file isn&rsquo;t commonly
+                    downloaded, click the menu (···) → <strong>Keep</strong> →{" "}
+                    <strong>Keep anyway</strong>.
+                  </p>
                 </div>
 
-                <div className="mt-3.5 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+                {/* Option 2: File Properties */}
+                <div className="mt-4 rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs sm:text-sm font-semibold text-slate-800">
+                      Option 2 — File Properties (if &ldquo;Run anyway&rdquo;
+                      doesn&rsquo;t appear)
+                    </span>
+                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-slate-200/80">
+                      Removes download block
+                    </span>
+                  </div>
+
+                  <ol className="mt-2.5 list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-600">
+                    <li>
+                      Right-click{" "}
+                      <code className="font-mono text-slate-800">
+                        Frogger-Setup-x64.exe
+                      </code>{" "}
+                      (or{" "}
+                      <code className="font-mono text-slate-800">
+                        Frogger-Windows-x64.zip
+                      </code>{" "}
+                      before unzipping) and click <strong>Properties</strong>.
+                    </li>
+                    <li>
+                      At the bottom of the <strong>General</strong> tab next to{" "}
+                      <em>Security</em>, check <strong>Unblock</strong>.
+                    </li>
+                    <li>
+                      Click <strong>Apply</strong>, then <strong>OK</strong>.
+                    </li>
+                    <li>
+                      Double-click the file again — it will run without the
+                      download block.
+                    </li>
+                  </ol>
+                </div>
+
+                <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
                   <span>
                     Prefer no installer or on a restricted PC? Unzip the portable archive anywhere and run{" "}
                     <code className="font-mono text-slate-700">Frogger.exe</code> directly.
