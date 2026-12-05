@@ -98,9 +98,9 @@ export const AppPreview: React.FC = () => {
     ACTIVE_SCREENSHOTS.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
 
   return (
-    <div className="mx-auto mt-9 sm:mt-10 max-w-6xl">
+    <div className="mx-auto mt-5 sm:mt-6 max-w-5xl">
       {/* Interactive screenshot switcher bar */}
-      <div className="mb-3.5 flex justify-center">
+      <div className="mb-2.5 flex justify-center">
         <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-xl border border-slate-200/80 bg-slate-100/80 p-1">
           {ACTIVE_SCREENSHOTS.map((shot) => {
             const Icon = shot.icon;
@@ -113,8 +113,8 @@ export const AppPreview: React.FC = () => {
                 aria-pressed={isActive}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all ${
                   isActive
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-500 hover:text-slate-800"
+                    ? "bg-brand-500 text-white shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -128,7 +128,7 @@ export const AppPreview: React.FC = () => {
       {/* macOS Desktop Window Frame */}
       <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-window">
         {/* macOS Window Title Bar */}
-        <div className="flex items-center justify-between border-b border-slate-200/80 bg-slate-50/90 px-4 py-2.5">
+        <div className="flex items-center justify-between border-b border-slate-200/80 bg-slate-50/90 px-4 py-2">
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-rose-400/90 border border-rose-500/20" />
             <span className="h-3 w-3 rounded-full bg-amber-400/90 border border-amber-500/20" />
