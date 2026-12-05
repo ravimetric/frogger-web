@@ -418,53 +418,32 @@ export default function App() {
 
       <main>
         {/* 1. Hero Section */}
-        <section className="hero-glow relative overflow-hidden pt-7 pb-14 sm:pt-8 sm:pb-16">
+        <section className="hero-glow relative overflow-hidden pt-9 pb-16 sm:pt-11 sm:pb-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
-            {/* Compact Centered Brand Lockup */}
-            <div className="inline-flex items-center justify-center gap-3.5 sm:gap-4">
+            {/* Clean Centered Brand Lockup */}
+            <div className="inline-flex items-center justify-center gap-3">
               <img
                 src={ICON_SRC}
                 alt="Frogger Desktop App Icon"
-                className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 object-contain drop-shadow-[0_8px_18px_rgba(15,23,42,0.12)]"
+                className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 object-contain drop-shadow-[0_8px_18px_rgba(15,23,42,0.12)]"
               />
-              <div className="text-left">
-                <div className="flex flex-wrap items-baseline gap-2.5">
-                  <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-slate-900 leading-none">
-                    Frogger
-                  </h1>
-                  <span className="text-sm sm:text-base font-semibold tracking-tight text-brand-500">
-                    Make the Jump.
-                  </span>
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-500">
-                    {APP_VERSION}
-                  </span>
-                </div>
-                <p className="mt-1 text-sm sm:text-base lg:text-lg font-medium text-slate-600 leading-snug">
-                  Stock &amp; ETF Research, Portfolio Dashboard, &amp; Trading Review
-                </p>
-              </div>
+              <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-none">
+                Frogger
+              </h1>
             </div>
 
-            {/* Inline Trust & Two-Country Strip */}
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-slate-500">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-brand-700">
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-brand-500" />
-                <span>100% Local — your data never leaves your computer</span>
-              </span>
-              <span aria-hidden="true" className="text-slate-300">
-                ·
-              </span>
-              <span>US &amp; India Markets</span>
-              <span aria-hidden="true" className="text-slate-300">
-                ·
-              </span>
-              <span>Free · No login</span>
-            </div>
+            {/* Clean Subtitle & Quiet Sub-line */}
+            <p className="mx-auto mt-3 max-w-2xl text-base sm:text-xl font-medium text-slate-600">
+              Stock &amp; ETF Research, Portfolio Dashboard, &amp; Trading Review
+            </p>
+            <p className="mt-2 text-xs sm:text-sm text-slate-400">
+              100% local on your computer · US &amp; India markets · Free, no login
+            </p>
 
             {/* 3-Item Horizontal Row: Mac + Windows + Safety Note Box */}
             <div
               id="download-link"
-              className="mt-5 flex flex-col md:flex-row items-stretch md:items-center justify-center gap-2.5 sm:gap-3"
+              className="mt-6 flex flex-col md:flex-row items-stretch md:items-center justify-center gap-3"
             >
               {(detectedPlatform === "windows"
                 ? (["windows", "mac"] as const)
@@ -500,48 +479,31 @@ export default function App() {
               {/* 3rd Box: Compact Safety Note (links to full setup instructions below) */}
               <a
                 href="#setup"
-                className="inline-flex items-center justify-center md:justify-start gap-2.5 rounded-xl border border-emerald-200/90 bg-emerald-50/60 px-4 py-2 text-left hover:border-emerald-300 hover:bg-emerald-50 transition-colors"
+                className="inline-flex items-center justify-center md:justify-start gap-2.5 rounded-xl border border-slate-200/90 bg-slate-50/80 px-4 py-2 text-left hover:border-slate-300 hover:bg-slate-100/70 transition-colors"
               >
                 <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
                 <div>
                   <span className="block text-xs font-semibold text-slate-800 leading-tight">
                     Safe, unsigned indie app
                   </span>
-                  <span className="block text-[11px] text-slate-600 leading-tight">
+                  <span className="block text-[11px] text-slate-500 leading-tight">
                     First-launch OS prompt is normal · Setup ↓
                   </span>
                 </div>
               </a>
             </div>
 
-            {/* Compact Tertiary Links */}
-            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 text-xs text-slate-500">
+            {/* Single Quiet Version & Portable Line */}
+            <p className="mt-3 text-xs text-slate-400">
+              {APP_VERSION} ·{" "}
               <a
                 href={WIN_PORTABLE_URL}
                 onClick={() => setSetupPlatform("windows")}
-                className="underline decoration-slate-300 underline-offset-4 hover:text-slate-800 hover:decoration-slate-500 transition-colors"
+                className="underline decoration-slate-300 underline-offset-4 hover:text-slate-600 transition-colors"
               >
                 Windows Portable (.zip)
               </a>
-              <span aria-hidden="true" className="text-slate-300">
-                ·
-              </span>
-              <a
-                href="#resources"
-                className="hover:text-slate-800 transition-colors"
-              >
-                Sample CSVs (.zip) ↓
-              </a>
-              <span aria-hidden="true" className="text-slate-300">
-                ·
-              </span>
-              <a
-                href="#setup"
-                className="hover:text-slate-800 transition-colors"
-              >
-                Full Setup Guide ↓
-              </a>
-            </div>
+            </p>
 
             {/* Interactive Screenshot Preview Area */}
             <AppPreview />

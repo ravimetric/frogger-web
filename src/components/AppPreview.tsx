@@ -98,29 +98,31 @@ export const AppPreview: React.FC = () => {
     ACTIVE_SCREENSHOTS.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
 
   return (
-    <div className="mx-auto mt-7 sm:mt-8 max-w-6xl">
-      {/* Interactive screenshot switcher pills */}
-      <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
-        {ACTIVE_SCREENSHOTS.map((shot) => {
-          const Icon = shot.icon;
-          const isActive = shot.id === activeId;
-          return (
-            <button
-              key={shot.id}
-              type="button"
-              onClick={() => setActiveId(shot.id)}
-              aria-pressed={isActive}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium transition-all ${
-                isActive
-                  ? "bg-brand-500 text-white shadow-sm"
-                  : "bg-white text-slate-600 border border-slate-200 hover:border-brand-300 hover:text-slate-900"
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              <span>{shot.label}</span>
-            </button>
-          );
-        })}
+    <div className="mx-auto mt-9 sm:mt-10 max-w-6xl">
+      {/* Interactive screenshot switcher bar */}
+      <div className="mb-3.5 flex justify-center">
+        <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-xl border border-slate-200/80 bg-slate-100/80 p-1">
+          {ACTIVE_SCREENSHOTS.map((shot) => {
+            const Icon = shot.icon;
+            const isActive = shot.id === activeId;
+            return (
+              <button
+                key={shot.id}
+                type="button"
+                onClick={() => setActiveId(shot.id)}
+                aria-pressed={isActive}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all ${
+                  isActive
+                    ? "bg-white text-slate-900 shadow-sm"
+                    : "text-slate-500 hover:text-slate-800"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                <span>{shot.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* macOS Desktop Window Frame */}
