@@ -3,12 +3,15 @@ import {
   Activity,
   ArrowDownToLine,
   ArrowUpRight,
+  BookOpen,
   Bookmark,
   Calculator,
   Check,
+  ChevronDown,
   ClipboardCheck,
   Compass,
   Copy,
+  FileSpreadsheet,
   FolderInput,
   Globe,
   Layers,
@@ -35,6 +38,9 @@ const MAC_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Frogger.zip`;
 const WIN_INSTALLER_URL = `${RELEASE_BASE_URL}/Frogger-Setup-x64.exe`;
 const WIN_PORTABLE_URL = `${RELEASE_BASE_URL}/Frogger-Windows-x64.zip`;
 const ICON_SRC = `/frogger-icon.png?v=${ASSET_VERSION}`;
+const USER_GUIDE_URL = `/Frogger_User_Guide.pdf?v=${ASSET_VERSION}`;
+const US_SAMPLE_CSVS_URL = `/sample_csvs/frogger-sample-csvs-us.zip?v=${ASSET_VERSION}`;
+const INDIA_SAMPLE_CSVS_URL = `/sample_csvs/frogger-sample-csvs-india.zip?v=${ASSET_VERSION}`;
 const XATTR_COMMAND = "xattr -cr /Applications/Frogger.app";
 
 type Platform = "mac" | "windows";
@@ -220,8 +226,116 @@ const WINDOWS_SETUP_STEPS = [
   },
 ];
 
+interface CsvSpecFile {
+  filename: string;
+  badge: string;
+  required: boolean;
+  note: string;
+  columns: string[];
+}
+
+interface CsvSpecGroup {
+  market: string;
+  folderHint: string;
+  files: CsvSpecFile[];
+}
+
+const CSV_SPEC_GROUPS: CsvSpecGroup[] = [
+  {
+    market: "US Mode — Fidelity",
+    folderHint: "Saves to data/",
+    files: [
+      {
+        filename: "Portfolio_Positions.csv",
+        badge: "Required",
+        required: true,
+        note: "Open holdings, cash/money market funds (SPAXX**), T-bills, and pending activity.",
+        columns: [
+          "Account name",
+          "Symbol",
+          "Description",
+          "Quantity",
+          "Current value",
+          "Cost basis total",
+          "Average cost basis",
+          "Type",
+        ],
+      },
+      {
+        filename: "Accounts_History.csv",
+        badge: "Required for Audit",
+        required: true,
+        note: "Export with Orders + Dividends/Interest checked for FIFO Trade Audit and DRIP tracking.",
+        columns: [
+          "Run Date",
+          "Account",
+          "Action",
+          "Symbol",
+          "Type",
+          "Price ($)",
+          "Quantity",
+          "Amount ($)",
+        ],
+      },
+      {
+        filename: "portfolio_totals_history.csv",
+        badge: "Optional · Auto-created",
+        required: false,
+        note: "Month-end Net Asset Value history in data/ for the benchmark growth chart (do not upload via Import CSVs).",
+        columns: ["Date", "Total"],
+      },
+    ],
+  },
+  {
+    market: "India Mode — ICICI Direct",
+    folderHint: "Saves to data/india/",
+    files: [
+      {
+        filename: "DematHoldings.csv",
+        badge: "Required",
+        required: true,
+        note: "Current Demat holdings (Sovereign Gold Bonds SGB* / IN00* are auto-excluded).",
+        columns: [
+          "Stock Name",
+          "Stock",
+          "ISIN",
+          "Allocated Quantity",
+          "Blocked for Trade",
+          "Block For Margin",
+          "Current Market Price",
+          "Market Value",
+        ],
+      },
+      {
+        filename: "orderBook_Equity_*.csv",
+        badge: "Required",
+        required: true,
+        note: "Executed equity buy/sell orders (multiple date-range files are deduplicated by Order Ref.).",
+        columns: [
+          "Date",
+          "Stock",
+          "Action",
+          "Qty",
+          "Price",
+          "Trade Value",
+          "Order Ref.",
+          "Brokerage Incl. Taxes",
+        ],
+      },
+      {
+        filename: "orderBook_IPO_*.csv",
+        badge: "Optional · IPOs only",
+        required: false,
+        note: "IPO order book (Executed rows reconcile against DematHoldings.csv).",
+        columns: ["COMP NAME", "STATUS DESC", "Amount Payable", "Order Date"],
+      },
+    ],
+  },
+];
+
 export default function App() {
   const [copied, setCopied] = useState(false);
+  const [showCsvSpec, setShowCsvSpec] = useState(false);
   const [detectedPlatform] = useState<Platform>(detectPlatform);
   const [setupPlatform, setSetupPlatform] = useState<Platform>(detectPlatform);
 
@@ -286,6 +400,9 @@ export default function App() {
             </a>
             <a href="#setup" className="hover:text-slate-900 transition-colors">
               Setup Guide
+            </a>
+            <a href="#resources" className="hover:text-slate-900 transition-colors">
+              Guide &amp; CSVs
             </a>
           </nav>
         </div>
@@ -360,7 +477,7 @@ export default function App() {
               })}
             </div>
 
-            {/* Subtle Portable Fallback & Setup Link */}
+            {/* Subtle Portable Fallback, User Guide & Setup Link */}
             <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-500">
               <a
                 href={WIN_PORTABLE_URL}
@@ -368,6 +485,18 @@ export default function App() {
                 className="underline decoration-slate-300 underline-offset-4 hover:text-slate-800 hover:decoration-slate-500 transition-colors"
               >
                 Windows Portable (.zip)
+              </a>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <a
+                href={USER_GUIDE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 underline decoration-slate-300 underline-offset-4 hover:text-slate-800 hover:decoration-slate-500 transition-colors"
+              >
+                <span>User Guide (PDF)</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
               </a>
               <span aria-hidden="true" className="text-slate-300">
                 ·
@@ -385,6 +514,146 @@ export default function App() {
               {APP_VERSION} · macOS &amp; Windows (64-bit) Desktop App · US (Fidelity) &amp; India (ICICI Direct) ·
               No cloud login or subscription
             </p>
+
+            {/* First-time install reassurance & quick step */}
+            <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-slate-200/90 bg-white/90 p-4 sm:p-5 text-left shadow-sm backdrop-blur-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-brand-600" />
+                  <span>First-time install note — why you may see a security prompt</span>
+                </div>
+
+                <div
+                  role="tablist"
+                  aria-label="Choose operating system for quick install note"
+                  className="inline-flex items-center rounded-lg border border-slate-200/90 bg-slate-50 p-0.5"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={setupPlatform === "mac"}
+                    onClick={() => setSetupPlatform("mac")}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-all ${
+                      setupPlatform === "mac"
+                        ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/80"
+                        : "text-slate-500 hover:text-slate-800"
+                    }`}
+                  >
+                    <AppleIcon className="h-3 w-3" />
+                    <span>macOS</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={setupPlatform === "windows"}
+                    onClick={() => setSetupPlatform("windows")}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-all ${
+                      setupPlatform === "windows"
+                        ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/80"
+                        : "text-slate-500 hover:text-slate-800"
+                    }`}
+                  >
+                    <WindowsIcon className="h-3 w-3" />
+                    <span>Windows</span>
+                  </button>
+                </div>
+              </div>
+
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600">
+                Frogger is a free, independent desktop app without paid Apple or
+                Microsoft signing certificates, so your computer shows a
+                standard unverified-developer prompt on first launch. It is safe
+                to run — the app works 100% locally and never uploads your
+                brokerage data.
+              </p>
+
+              <div className="mt-3 rounded-xl border border-slate-200/80 bg-slate-50 px-3.5 py-2.5">
+                {setupPlatform === "mac" ? (
+                  <>
+                    <p className="text-xs font-medium text-slate-700">
+                      Unzip{" "}
+                      <code className="font-mono text-slate-800">Frogger.zip</code>
+                      , drag{" "}
+                      <code className="font-mono text-slate-800">Frogger.app</code>{" "}
+                      to Applications, then run once in Terminal:
+                    </p>
+                    <div className="mt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2">
+                      <code className="overflow-x-auto whitespace-nowrap font-mono text-xs text-slate-800">
+                        <span className="select-none text-slate-400 mr-2">$</span>
+                        {XATTR_COMMAND}
+                      </code>
+                      <button
+                        type="button"
+                        onClick={handleCopyCommand}
+                        aria-label="Copy Terminal command"
+                        className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-all ${
+                          copied
+                            ? "bg-emerald-600 text-white"
+                            : "bg-brand-500 text-white hover:bg-brand-600"
+                        }`}
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3 w-3" />
+                            <span>Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                      <span>
+                        Only clears the download flag on Frogger.app — does not
+                        change macOS security settings.
+                      </span>
+                      <a
+                        href="#setup"
+                        className="shrink-0 font-semibold text-brand-600 hover:text-brand-700 transition-colors"
+                      >
+                        Full guide ↓
+                      </a>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-700">
+                      <span>
+                        Run{" "}
+                        <code className="font-mono text-slate-800">
+                          Frogger-Setup-x64.exe
+                        </code>{" "}
+                        → on SmartScreen click
+                      </span>
+                      <span className="rounded bg-white px-2 py-0.5 font-medium text-slate-800 ring-1 ring-slate-200/80">
+                        More info
+                      </span>
+                      <span aria-hidden="true" className="text-slate-400">
+                        →
+                      </span>
+                      <span className="rounded bg-brand-50 px-2 py-0.5 font-semibold text-brand-700 ring-1 ring-brand-200">
+                        Run anyway
+                      </span>
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                      <span>
+                        Normal for independent, unsigned Windows apps. Or use
+                        the Portable .zip above.
+                      </span>
+                      <a
+                        href="#setup"
+                        className="shrink-0 font-semibold text-brand-600 hover:text-brand-700 transition-colors"
+                      >
+                        Full guide ↓
+                      </a>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
 
             {/* Interactive Screenshot Preview Area */}
             <AppPreview />
@@ -703,6 +972,183 @@ export default function App() {
                 </div>
               </div>
             )}
+
+            {/* User Guide & Sample CSVs */}
+            <div
+              id="resources"
+              className="mt-12 scroll-mt-24 border-t border-slate-200/80 pt-10"
+            >
+              <div className="text-center max-w-2xl mx-auto">
+                <p className="text-xs font-semibold uppercase tracking-widest text-brand-600">
+                  Getting Started Resources
+                </p>
+                <h3 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                  User Guide &amp; Sample CSVs
+                </h3>
+                <p className="mt-2 text-sm sm:text-base text-slate-600">
+                  Learn the 5-step workflow or test Frogger with fictional brokerage files before importing your own.
+                </p>
+              </div>
+
+              <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2">
+                {/* Card 1: User Guide PDF */}
+                <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+                        <BookOpen className="h-5 w-5" />
+                      </div>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+                        4-Page PDF
+                      </span>
+                    </div>
+
+                    <h4 className="mt-4 text-lg font-bold tracking-tight text-slate-900">
+                      Visual Quick-Start &amp; User Guide
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      Step-by-step walkthrough covering how to export Fidelity &amp; ICICI Direct CSVs, all 7 sidebar tabs, daily signals, and keyboard shortcuts.
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
+                    <a
+                      href={USER_GUIDE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-brand-600 transition-colors"
+                    >
+                      <span>View Guide (PDF)</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                    <a
+                      href={USER_GUIDE_URL}
+                      download="Frogger_User_Guide.pdf"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand-300 hover:bg-slate-50 transition-colors"
+                    >
+                      <ArrowDownToLine className="h-3.5 w-3.5" />
+                      <span>Download PDF</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Card 2: Sample CSV Templates */}
+                <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+                        <FileSpreadsheet className="h-5 w-5" />
+                      </div>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+                        Dummy Data
+                      </span>
+                    </div>
+
+                    <h4 className="mt-4 text-lg font-bold tracking-tight text-slate-900">
+                      Test-Drive with Sample CSVs
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      Try Frogger safely with fictional positions and trades first, or use these minimal CSV templates to format exports from another broker.
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
+                    <a
+                      href={US_SAMPLE_CSVS_URL}
+                      download="frogger-sample-csvs-us.zip"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-brand-600 transition-colors"
+                    >
+                      <ArrowDownToLine className="h-3.5 w-3.5" />
+                      <span>US — Fidelity (.zip)</span>
+                    </a>
+                    <a
+                      href={INDIA_SAMPLE_CSVS_URL}
+                      download="frogger-sample-csvs-india.zip"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand-300 hover:bg-slate-50 transition-colors"
+                    >
+                      <ArrowDownToLine className="h-3.5 w-3.5" />
+                      <span>India — ICICI Direct (.zip)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Collapsible Required CSV Columns Reference */}
+              <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
+                <button
+                  type="button"
+                  aria-expanded={showCsvSpec}
+                  onClick={() => setShowCsvSpec((prev) => !prev)}
+                  className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50/80 transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <FileSpreadsheet className="h-4 w-4 shrink-0 text-brand-500" />
+                    <span>Using another broker? View required CSV columns</span>
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
+                      showCsvSpec ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {showCsvSpec && (
+                  <div className="border-t border-slate-200/80 bg-slate-50/50 p-5 sm:p-6">
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                      {CSV_SPEC_GROUPS.map((group) => (
+                        <div key={group.market} className="space-y-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <h5 className="text-sm font-bold text-slate-900">
+                              {group.market}
+                            </h5>
+                            <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] text-slate-500 ring-1 ring-slate-200/80">
+                              {group.folderHint}
+                            </span>
+                          </div>
+
+                          <div className="space-y-2.5">
+                            {group.files.map((file) => (
+                              <div
+                                key={file.filename}
+                                className="rounded-xl border border-slate-200/90 bg-white p-3.5"
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <code className="font-mono text-xs font-semibold text-slate-900">
+                                    {file.filename}
+                                  </code>
+                                  <span
+                                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                      file.required
+                                        ? "bg-brand-50 text-brand-700"
+                                        : "bg-slate-100 text-slate-600"
+                                    }`}
+                                  >
+                                    {file.badge}
+                                  </span>
+                                </div>
+                                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                                  {file.note}
+                                </p>
+                                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                                  {file.columns.map((col) => (
+                                    <code
+                                      key={col}
+                                      className="rounded bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] text-slate-700 ring-1 ring-slate-200/80"
+                                    >
+                                      {col}
+                                    </code>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </section>
       </main>

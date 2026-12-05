@@ -1,0 +1,10 @@
+Account name,Symbol,Description,Quantity,Current value,Cost basis total,Average cost basis,Type
+Individual,SPAXX**,HELD IN MONEY MARKET,,$15250.00,,,Cash
+Individual,912797TM9,UNITED STATES TREAS BILLS ZERO CPN,25000,$24875.00,$24650.00,--,Margin
+Individual,AAPL,APPLE INC COM,15,$3450.00,$3150.00,$210.00,Margin
+Individual,NVDA,NVIDIA CORPORATION COM,-10,-$1400.00,$1480.00,$148.00,Short
+Individual,Pending activity,,,$420.50,,,
+Roth IRA,SPAXX**,HELD IN MONEY MARKET,,$8500.00,,,Cash
+Roth IRA,VOO,VANGUARD S&P 500 ETF,10,$5600.00,$5200.00,$520.00,Cash
+Roth IRA,MSFT,MICROSOFT CORP COM,10.05,$4321.50,$4150.00,$412.94,Cash
+Roth IRA,LLY,ELI LILLY & CO COM,4,$3600.00,$3400.00,$850.00,Cash
