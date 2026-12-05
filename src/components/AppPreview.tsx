@@ -98,9 +98,9 @@ export const AppPreview: React.FC = () => {
     ACTIVE_SCREENSHOTS.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
 
   return (
-    <div className="mx-auto mt-12 max-w-5xl">
+    <div className="mx-auto mt-7 sm:mt-8 max-w-6xl">
       {/* Interactive screenshot switcher pills */}
-      <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
+      <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
         {ACTIVE_SCREENSHOTS.map((shot) => {
           const Icon = shot.icon;
           const isActive = shot.id === activeId;
