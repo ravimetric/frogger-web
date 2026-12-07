@@ -408,9 +408,9 @@ export default function App() {
             href={USER_GUIDE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-colors"
           >
-            <BookOpen className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+            <BookOpen className="h-3.5 w-3.5 shrink-0" />
             <span>User Guide</span>
           </a>
         </div>
@@ -418,7 +418,7 @@ export default function App() {
 
       <main>
         {/* 1. Split Hero Section */}
-        <section className="hero-glow relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
+        <section className="hero-glow relative overflow-hidden pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Left Column: Brand, Subtitle, Download CTAs & Quiet Links */}
@@ -531,7 +531,7 @@ export default function App() {
         {/* 2. The 7 Views Section */}
         <section
           id="views"
-          className="border-t border-slate-200/75 bg-slate-50/60 py-20 sm:py-24"
+          className="bg-slate-50/60 pt-10 pb-20 sm:pt-12 sm:pb-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
