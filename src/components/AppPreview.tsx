@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Activity, LineChart, Maximize2, NotebookPen, X } from "lucide-react";
+import { Activity, LineChart, Maximize2, X } from "lucide-react";
 
 declare const __AVAILABLE_SCREENSHOTS__: string[];
 declare const __APP_VERSION__: string;
@@ -7,7 +7,7 @@ declare const __APP_VERSION__: string;
 const ASSET_VERSION =
   typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.2.0";
 
-type ScreenshotId = "deep-dive" | "screener" | "notepad";
+type ScreenshotId = "deep-dive" | "screener";
 
 interface ScreenshotItem {
   id: ScreenshotId;
@@ -25,38 +25,24 @@ const ALL_SCREENSHOTS: ScreenshotItem[] = [
   {
     id: "deep-dive",
     filename: "deep-dive.png",
-    label: "Deep Dive · US (LLY)",
+    label: "Deep Dive · US",
     shortLabel: "Deep Dive — US Market",
     market: "US · Fidelity",
     src: `/screenshots/deep-dive.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — Deep Dive · Eli Lilly (LLY) · US Market",
-    caption:
-      "Composite action verdict, 1-row signal checklist, $250 risk sizing, 10-year valuation Z-score, Mansfield RS, and tabbed Setup & Macro charts.",
+    caption: "Eli Lilly (LLY) — Stage analysis, risk sizing & 10-yr valuation",
     icon: LineChart,
   },
   {
     id: "screener",
     filename: "screener.png",
-    label: "Screener · India (Nifty 200)",
+    label: "Screener · India",
     shortLabel: "Screener — India NSE",
     market: "India · ICICI Direct",
     src: `/screenshots/screener.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — India Screener · NSE Sector Rotation & Nifty 200",
-    caption:
-      "Interactive NSE sector rotation matrix with Stage Age, Nifty 50 Follow-Through Day status, and Actionable Long breakouts and pullbacks.",
+    caption: "Nifty 200 — NSE sector rotation, Stage Age & actionable longs",
     icon: Activity,
-  },
-  {
-    id: "notepad",
-    filename: "notepad.png",
-    label: "Notepad · Trading Journal",
-    shortLabel: "Notepad — Rules & Notes",
-    market: "Local · US & India",
-    src: `/screenshots/notepad.png?v=${ASSET_VERSION}`,
-    windowTitle: "Frogger — Notepad · Rules, Lessons & Watchlist Notes",
-    caption:
-      "Dedicated 3-column journal for Rules, Lessons, and Watchlist notes — isolated per market, auto-saved locally, with rich formatting and Markdown export.",
-    icon: NotebookPen,
   },
 ];
 
@@ -71,7 +57,7 @@ const SCREENSHOTS = ALL_SCREENSHOTS.filter((item) =>
 );
 
 const ACTIVE_SCREENSHOTS =
-  SCREENSHOTS.length > 0 ? SCREENSHOTS : ALL_SCREENSHOTS.slice(0, 2);
+  SCREENSHOTS.length > 0 ? SCREENSHOTS : ALL_SCREENSHOTS;
 
 export const AppPreview: React.FC = () => {
   const [activeId, setActiveId] = useState<ScreenshotId>(
@@ -94,14 +80,11 @@ export const AppPreview: React.FC = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightboxOpen]);
 
-  const thumbGridCols =
-    ACTIVE_SCREENSHOTS.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
-
   return (
-    <div className="mx-auto mt-5 sm:mt-6 max-w-5xl">
-      {/* Interactive screenshot switcher bar */}
-      <div className="mb-2.5 flex justify-center">
-        <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-xl border border-slate-200/80 bg-slate-100/80 p-1">
+    <div className="w-full">
+      {/* Top Switcher & Expand Bar */}
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <div className="inline-flex items-center rounded-xl border border-slate-200/80 bg-slate-100/80 p-1">
           {ACTIVE_SCREENSHOTS.map((shot) => {
             const Icon = shot.icon;
             const isActive = shot.id === activeId;
@@ -111,10 +94,10 @@ export const AppPreview: React.FC = () => {
                 type="button"
                 onClick={() => setActiveId(shot.id)}
                 aria-pressed={isActive}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
                   isActive
-                    ? "bg-brand-500 text-white shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white text-slate-900 shadow-sm"
+                    : "text-slate-500 hover:text-slate-900"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -123,40 +106,20 @@ export const AppPreview: React.FC = () => {
             );
           })}
         </div>
+
+        <button
+          type="button"
+          onClick={() => setLightboxOpen(true)}
+          aria-label="Expand screenshot full size"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 shadow-sm hover:border-slate-300 hover:text-slate-900 transition-colors"
+        >
+          <Maximize2 className="h-3.5 w-3.5" />
+          <span>Expand</span>
+        </button>
       </div>
 
-      {/* macOS Desktop Window Frame */}
+      {/* Floating App Screenshot Frame */}
       <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-window">
-        {/* macOS Window Title Bar */}
-        <div className="flex items-center justify-between border-b border-slate-200/80 bg-slate-50/90 px-4 py-2">
-          <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-rose-400/90 border border-rose-500/20" />
-            <span className="h-3 w-3 rounded-full bg-amber-400/90 border border-amber-500/20" />
-            <span className="h-3 w-3 rounded-full bg-emerald-400/90 border border-emerald-500/20" />
-          </div>
-
-          <div className="truncate px-3 text-xs font-medium text-slate-500">
-            {current.windowTitle}
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              {current.market}
-            </span>
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(true)}
-              aria-label="Expand screenshot full size"
-              className="inline-flex items-center gap-1 rounded-md border border-slate-200/90 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-500 hover:border-slate-300 hover:text-slate-800 transition-colors"
-            >
-              <Maximize2 className="h-3 w-3" />
-              <span className="hidden sm:inline">Expand</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Real App Screenshot */}
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
@@ -175,50 +138,13 @@ export const AppPreview: React.FC = () => {
         </button>
       </div>
 
-      {/* Caption */}
-      <p className="mt-3 px-1 text-center text-xs sm:text-sm text-slate-500">
-        {current.caption}
-      </p>
-
-      {/* Screenshot thumbnails */}
-      <div className={`mt-5 grid grid-cols-1 ${thumbGridCols} gap-4 text-left`}>
-        {ACTIVE_SCREENSHOTS.map((shot) => {
-          const isActive = shot.id === activeId;
-          return (
-            <button
-              key={shot.id}
-              type="button"
-              onClick={() => setActiveId(shot.id)}
-              className={`group overflow-hidden rounded-xl border bg-white p-2.5 text-left transition-all ${
-                isActive
-                  ? "border-brand-500 ring-2 ring-brand-500/20 shadow-soft"
-                  : "border-slate-200/90 hover:border-slate-300 hover:shadow-sm"
-              }`}
-            >
-              <div className="overflow-hidden rounded-lg border border-slate-100 bg-slate-50">
-                <img
-                  src={shot.src}
-                  alt={shot.shortLabel}
-                  className="block w-full h-auto transition-transform duration-200 group-hover:scale-[1.01]"
-                />
-              </div>
-              <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5">
-                <span className="text-xs font-semibold text-slate-900">
-                  {shot.shortLabel}
-                </span>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                    isActive
-                      ? "bg-brand-50 text-brand-600"
-                      : "bg-slate-100 text-slate-500"
-                  }`}
-                >
-                  {shot.market}
-                </span>
-              </div>
-            </button>
-          );
-        })}
+      {/* Concise Footer Strip */}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500">
+        <span>{current.caption}</span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          {current.market}
+        </span>
       </div>
 
       {/* Full-size Lightbox Modal */}

@@ -25,6 +25,7 @@ import {
   ShieldCheck,
   Terminal,
   TrendingUp,
+  X,
 } from "lucide-react";
 import { AppPreview } from "./components/AppPreview";
 
@@ -338,6 +339,8 @@ export default function App() {
   const [showCsvSpec, setShowCsvSpec] = useState(false);
   const [detectedPlatform] = useState<Platform>(detectPlatform);
   const [setupPlatform, setSetupPlatform] = useState<Platform>(detectPlatform);
+  const [downloadedPlatform, setDownloadedPlatform] =
+    useState<Platform | null>(null);
 
   const activeSetupSteps =
     setupPlatform === "mac" ? MAC_SETUP_STEPS : WINDOWS_SETUP_STEPS;
@@ -366,7 +369,7 @@ export default function App() {
     <div className="min-h-screen bg-white text-slate-900">
       {/* Sticky Navbar */}
       <header className="sticky top-0 z-40 border-b border-slate-200/75 bg-white/85 backdrop-blur-md">
-        <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <a href="#" className="flex items-center gap-2.5 group">
             <img
               src={ICON_SRC}
@@ -377,8 +380,8 @@ export default function App() {
               <span className="text-base font-bold tracking-tight text-slate-900">
                 Frogger
               </span>
-              <span className="hidden sm:inline-block rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-500">
-                frogger.in · {APP_VERSION}
+              <span className="hidden sm:inline-block font-mono text-xs text-slate-400">
+                {APP_VERSION}
               </span>
             </div>
           </a>
@@ -397,115 +400,131 @@ export default function App() {
               Setup
             </a>
             <a href="#resources" className="hover:text-slate-900 transition-colors">
-              Sample CSVs
+              Resources
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">
-              <Globe className="h-3.5 w-3.5 text-brand-500" />
-              <span>US &amp; India Markets</span>
-            </span>
-
-            <a
-              href={USER_GUIDE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
-            >
-              <BookOpen className="h-3.5 w-3.5 shrink-0" />
-              <span>User Guide</span>
-              <span className="rounded bg-white/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
-                PDF
-              </span>
-            </a>
-          </div>
+          <a
+            href={USER_GUIDE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-colors"
+          >
+            <BookOpen className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+            <span>User Guide</span>
+          </a>
         </div>
       </header>
 
       <main>
-        {/* 1. Hero Section */}
-        <section className="hero-glow relative overflow-hidden pt-5 pb-14 sm:pt-6 sm:pb-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
-            {/* Clean Centered Brand Lockup */}
-            <div className="inline-flex flex-wrap items-center justify-center gap-3">
-              <img
-                src={ICON_SRC}
-                alt="Frogger Desktop App Icon"
-                className="h-11 w-11 sm:h-12 sm:w-12 shrink-0 object-contain drop-shadow-[0_6px_14px_rgba(15,23,42,0.12)]"
-              />
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-none">
-                Frogger
-              </h1>
-              <span
-                aria-hidden="true"
-                className="hidden sm:block h-6 w-px bg-slate-200"
-              />
-              <span className="text-base sm:text-lg font-semibold tracking-tight text-brand-500">
-                Make the Jump.
-              </span>
-            </div>
-
-            {/* Clean Subtitle */}
-            <p className="mx-auto mt-2 max-w-2xl text-sm sm:text-base font-medium text-slate-600">
-              Stock &amp; ETF Research, Portfolio Dashboard, &amp; Trading Review
-            </p>
-
-            {/* 3-Item Horizontal Row: Mac + Windows + Safety Note Box */}
-            <div
-              id="download-link"
-              className="mt-4 flex flex-col md:flex-row items-stretch md:items-center justify-center gap-2.5 sm:gap-3"
-            >
-              {(detectedPlatform === "windows"
-                ? (["windows", "mac"] as const)
-                : (["mac", "windows"] as const)
-              ).map((platform, index) => {
-                const isPrimary = index === 0;
-                const isMac = platform === "mac";
-                return (
-                  <a
-                    key={platform}
-                    href={isMac ? MAC_DOWNLOAD_URL : WIN_INSTALLER_URL}
-                    onClick={() => setSetupPlatform(platform)}
-                    className={
-                      isPrimary
-                        ? "inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white shadow-cta hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
-                        : "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm hover:border-brand-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
-                    }
-                  >
-                    {isMac ? (
-                      <AppleIcon className="h-4 w-4 shrink-0" />
-                    ) : (
-                      <WindowsIcon className="h-4 w-4 shrink-0" />
-                    )}
-                    <span>
-                      {isMac
-                        ? "Download for Mac (.zip)"
-                        : "Download for Windows (.exe)"}
-                    </span>
-                  </a>
-                );
-              })}
-
-              {/* 3rd Box: Compact Safety Note (links to full setup instructions below) */}
-              <a
-                href="#setup"
-                className="inline-flex items-center justify-center md:justify-start gap-2.5 rounded-xl border border-slate-200/90 bg-slate-50/80 px-4 py-1.5 text-left hover:border-slate-300 hover:bg-slate-100/70 transition-colors"
-              >
-                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-                <div>
-                  <span className="block text-xs font-semibold text-slate-800 leading-tight">
-                    Safe, unsigned indie app
-                  </span>
-                  <span className="block text-[11px] text-slate-500 leading-tight">
-                    First-launch OS prompt is normal · Setup ↓
-                  </span>
+        {/* 1. Split Hero Section */}
+        <section className="hero-glow relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              {/* Left Column: Brand, Subtitle, Download CTAs & Quiet Links */}
+              <div className="lg:col-span-5 text-left">
+                <div className="flex items-center gap-3.5">
+                  <img
+                    src={ICON_SRC}
+                    alt="Frogger Desktop App Icon"
+                    className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 object-contain drop-shadow-[0_8px_18px_rgba(15,23,42,0.12)]"
+                  />
+                  <div>
+                    <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-none">
+                      Frogger
+                    </h1>
+                    <p className="mt-1 text-base sm:text-lg font-semibold tracking-tight text-brand-500">
+                      Make the Jump.
+                    </p>
+                  </div>
                 </div>
-              </a>
-            </div>
 
-            {/* Interactive Screenshot Preview Area */}
-            <AppPreview />
+                <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600">
+                  Stock &amp; ETF research, portfolio dashboard, and trading
+                  review — 100% local for US &amp; India markets.
+                </p>
+
+                <div
+                  id="download-link"
+                  className="mt-7 flex flex-col sm:flex-row lg:flex-col gap-2.5 lg:max-w-[300px]"
+                >
+                  {(detectedPlatform === "windows"
+                    ? (["windows", "mac"] as const)
+                    : (["mac", "windows"] as const)
+                  ).map((platform, index) => {
+                    const isPrimary = index === 0;
+                    const isMac = platform === "mac";
+                    return (
+                      <a
+                        key={platform}
+                        href={isMac ? MAC_DOWNLOAD_URL : WIN_INSTALLER_URL}
+                        onClick={() => {
+                          setSetupPlatform(platform);
+                          setDownloadedPlatform(platform);
+                        }}
+                        className={
+                          isPrimary
+                            ? "inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white shadow-cta hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
+                            : "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
+                        }
+                      >
+                        {isMac ? (
+                          <AppleIcon className="h-4 w-4 shrink-0" />
+                        ) : (
+                          <WindowsIcon className="h-4 w-4 shrink-0" />
+                        )}
+                        <span>
+                          {isMac
+                            ? "Download for Mac (.zip)"
+                            : "Download for Windows (.exe)"}
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-5 space-y-2 text-xs text-slate-500">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <a
+                      href={USER_GUIDE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-brand-600 transition-colors"
+                    >
+                      <BookOpen className="h-3.5 w-3.5 text-brand-500" />
+                      <span>User Guide (PDF)</span>
+                    </a>
+                    <span aria-hidden="true" className="text-slate-300">
+                      ·
+                    </span>
+                    <a
+                      href="#resources"
+                      className="font-medium text-slate-700 hover:text-brand-600 transition-colors"
+                    >
+                      Sample CSVs
+                    </a>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                    <span>
+                      Safe, unsigned indie app ·{" "}
+                      <a
+                        href="#setup"
+                        className="font-medium text-slate-700 hover:text-brand-600 underline decoration-slate-300 underline-offset-2 transition-colors"
+                      >
+                        First-launch setup ↓
+                      </a>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Interactive Screenshot Preview */}
+              <div className="lg:col-span-7">
+                <AppPreview />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1142,6 +1161,46 @@ export default function App() {
           </p>
         </div>
       </footer>
+
+      {/* Unobtrusive Post-Download First-Launch Tip */}
+      {downloadedPlatform && (
+        <aside
+          aria-live="polite"
+          className="fixed bottom-4 right-4 z-50 w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-slate-200/90 bg-white p-4 shadow-window"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
+              <span>
+                Downloading Frogger for{" "}
+                {downloadedPlatform === "mac" ? "macOS" : "Windows"}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setDownloadedPlatform(null)}
+              aria-label="Dismiss download tip"
+              className="-mt-1 -mr-1 inline-flex items-center justify-center rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <p className="mt-2 text-xs leading-relaxed text-slate-600">
+            {downloadedPlatform === "mac"
+              ? "Unzip and drag Frogger.app to Applications. On first open, approve once in System Settings → Privacy & Security → Open Anyway."
+              : 'Run the installer. If Windows SmartScreen prompts on first run, click "More info" → "Run anyway".'}
+          </p>
+
+          <a
+            href="#setup"
+            onClick={() => setDownloadedPlatform(null)}
+            className="mt-2.5 inline-flex items-center text-xs font-semibold text-brand-600 hover:text-brand-700 transition-colors"
+          >
+            Full setup instructions →
+          </a>
+        </aside>
+      )}
     </div>
   );
 }
