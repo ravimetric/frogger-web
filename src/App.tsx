@@ -32,7 +32,7 @@ import { AppPreview } from "./components/AppPreview";
 declare const __APP_VERSION__: string;
 
 const ASSET_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.2.0";
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.4.0";
 const APP_VERSION = `v${ASSET_VERSION}`;
 const RELEASE_BASE_URL = `https://github.com/ravimetric/frogger-web/releases/download/${APP_VERSION}`;
 const MAC_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Frogger.zip`;
@@ -83,7 +83,7 @@ const APP_VIEWS = [
     icon: LayoutDashboard,
     badge: "Portfolio & Risk",
     description:
-      "Track portfolio growth, True NAV, open stop risk, and an Action Queue for positions needing attention — with Stage (Age), Mansfield RS, Profit-Lock stop ratchets, and benchmark comparisons in USD (Fidelity) or ₹ vs. Nifty 50 (ICICI Direct).",
+      "Track portfolio growth, True NAV, Cash & T-Bill Yield (US), and an Action Queue for positions needing attention — with Stage (Age), unified Early/Late Setup badges, Profit-Lock stop ratchets, and benchmark comparisons in USD (Fidelity) or ₹ vs. Nifty 50 (ICICI Direct).",
     highlights: ["True NAV & Action Queue", "Profit-Lock Stop Ratchets", "US & India Portfolios"],
   },
   {
@@ -91,32 +91,32 @@ const APP_VIEWS = [
     icon: Activity,
     badge: "Discovery",
     description:
-      "Scan interactive sector rotation matrices (with Stage Age and click-to-filter) and surface decision-ready Breakouts, Pullbacks & Tight Bases, and US Short Breakdowns across US equities, ETFs, and India NSE Nifty 200.",
-    highlights: ["Actionable Long & Short Buckets", "Click-to-Filter Sectors", "NSE Nifty 200 Long-Only"],
+      "Scan interactive sector rotation matrices (with Stage Age and click-to-filter) and surface unified 7-rule Early & Late Long and US Short setups with live narrowing filters and daily auto-scans across US equities, ETFs, and India NSE Nifty 200.",
+    highlights: ["7-Rule Early & Late Tables", "Live Narrowing Filters", "Click-to-Filter Sectors"],
   },
   {
     name: "Watchlist",
     icon: Bookmark,
     badge: "Monitoring & Radar",
     description:
-      "Pair custom watchlists with a strictly technical Market Radar (5-day risers/fallers and unusual volume), 5D movers strip, 1-click technical presets, and unified buy/hold/avoid/short verdicts.",
-    highlights: ["Technical Market Radar", "1-Click Setup Presets", "5-Day Movers & Volume"],
+      "Pair custom watchlists with a strictly technical Market Radar (5-day risers/fallers and unusual volume), mirrored 7-rule Setup pills (Early/Late Long, Short & Neutral) with live counts, and drill-down technical filters.",
+    highlights: ["Technical Market Radar", "Mirrored 7-Rule Setup Pills", "5-Day Movers & Volume"],
   },
   {
     name: "Deep Dive",
     icon: LineChart,
     badge: "Single Ticker",
     description:
-      "Full technical workstation for any US or NSE symbol: composite action verdict, 1-row signal checklist, $ / ₹ risk sizing, and multi-tab charts for Setup & Timing (Stage / Darvas / GMMA) and 10-Year Macro & Valuation Z-Score.",
-    highlights: ["Composite Action Verdict", "Setup & 10Y Valuation Tabs", "Darvas Box & ATR Sizing"],
+      "Complete pre-trade audit for any US or NSE symbol: 2 structured summary boxes (Core Setup & Trend + Price, Flow & Context), earnings alerts, $ / ₹ risk sizing, and 6 interactive charts across Setup & Timing (Stage / Price & Vol / GMMA) and 10-Year Macro & Valuation.",
+    highlights: ["2-Box Pre-Trade Audit", "6 Interactive Charts", "Earnings & ATR Risk Sizing"],
   },
   {
     name: "Trade Audit",
     icon: ClipboardCheck,
     badge: "Calendar-Month Audit",
     description:
-      "Import local Fidelity or ICICI Direct CSVs for calendar-month FIFO audits, a 4-card Tactical campaign KPI strip (win rate, payoff ratio, expectancy, profit factor), and a split-adjusted Post-Exit Timing Matrix.",
-    highlights: ["Calendar-Month FIFO Audit", "Campaign KPI & Expectancy", "Post-Exit Timing Matrix"],
+      "Import local Fidelity or ICICI Direct CSVs for broker-synced, calendar-month FIFO performance tables (win rate, payoff/PF, expectancy, net realized P&L), split-adjusted Post-Exit Timing, and Rule Exceptions & Multi-Day Pyramiding.",
+    highlights: ["Calendar-Month FIFO Audit", "Rule Exceptions & Pyramiding", "Post-Exit Timing Matrix"],
   },
   {
     name: "Notepad",
@@ -138,12 +138,12 @@ const APP_VIEWS = [
 
 const BUILT_IN_RULES = [
   {
-    title: "Unified Stage & Composite Action Engine",
+    title: "Unified 7-Rule Setup & Stage Engine",
     tag: "30W/10W SMA & Mansfield RS",
     icon: TrendingUp,
     summary:
-      "Classifies every stock and ETF with 30W & 10W SMA slopes, Weinstein stage age, Mansfield RS zero-crosses, and 10-year log-regression Z-Score into consistent buy/hold/avoid/short verdicts across every view.",
-    metrics: ["30W & 10W Stage Age", "Mansfield RS & Crosses", "10-Yr Log Z-Score"],
+      "Evaluates every stock and ETF across 7 core rules — Stage, 10W/30W SMA distance & slopes, MA Stack, Mansfield RS, and Guppy GMMA — into consistent Early/Late Long, Short, or Neutral setups alongside 10-year log-regression Z-Score.",
+    metrics: ["7-Rule Early/Late Setups", "Mansfield RS & Crosses", "10-Yr Log Z-Score"],
   },
   {
     title: "William O'Neil 25-Day Macro Regime",
@@ -162,12 +162,12 @@ const BUILT_IN_RULES = [
     metrics: ["US GICS & NSE Sectors", "Stage (Age) Tracking", "Click-to-Filter Matrix"],
   },
   {
-    title: "GMMA, Darvas Box & Profit-Lock Stops",
+    title: "GMMA, Price & Volume & Profit-Lock Stops",
     tag: "Entries & Risk Ratchets",
     icon: Layers,
     summary:
-      "Pairs daily Guppy EMA ribbons and conditional Darvas Boxes with standardized 14D ATR% sizing, max-loss-capped initial stops, and peak/trough Profit-Lock trailing ratchets.",
-    metrics: ["Daily GMMA Ribbons", "Conditional Darvas Boxes", "Peak Profit-Lock Stops"],
+      "Pairs daily Guppy EMA ribbons and clean 65-session Price & Volume candlesticks with standardized 14D ATR% sizing, earnings alerts, max-loss-capped initial stops, and peak/trough Profit-Lock trailing ratchets.",
+    metrics: ["Daily GMMA Ribbons", "65-Session Price & Volume", "Peak Profit-Lock Stops"],
   },
   {
     title: "Calendar-Month FIFO, TWR & Campaign Audit",

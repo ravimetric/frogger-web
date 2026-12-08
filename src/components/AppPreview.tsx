@@ -5,7 +5,7 @@ declare const __AVAILABLE_SCREENSHOTS__: string[];
 declare const __APP_VERSION__: string;
 
 const ASSET_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.2.0";
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.4.0";
 
 type ScreenshotId = "deep-dive" | "screener";
 
@@ -30,7 +30,7 @@ const ALL_SCREENSHOTS: ScreenshotItem[] = [
     market: "US · Fidelity",
     src: `/screenshots/deep-dive.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — Deep Dive · Eli Lilly (LLY) · US Market",
-    caption: "Eli Lilly (LLY) — Stage analysis, risk sizing & 10-yr valuation",
+    caption: "Eli Lilly (LLY) — 2-box setup audit, trend signals & 10-yr valuation",
     icon: LineChart,
   },
   {
@@ -41,7 +41,7 @@ const ALL_SCREENSHOTS: ScreenshotItem[] = [
     market: "India · ICICI Direct",
     src: `/screenshots/screener.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — India Screener · NSE Sector Rotation & Nifty 200",
-    caption: "Nifty 200 — NSE sector rotation, Stage Age & actionable longs",
+    caption: "Nifty 200 — NSE sector rotation, 7-rule Early Longs & live filters",
     icon: Activity,
   },
 ];

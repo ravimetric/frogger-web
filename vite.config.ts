@@ -16,15 +16,15 @@ function getAvailableScreenshots(): string[] {
 function getAppVersion(): string {
   const pkgPath = path.resolve(process.cwd(), "package.json");
   if (!fs.existsSync(pkgPath)) {
-    return "1.2.0";
+    return "1.4.0";
   }
   try {
     const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8")) as {
       version?: string;
     };
-    return pkg.version ?? "1.2.0";
+    return pkg.version ?? "1.4.0";
   } catch {
-    return "1.2.0";
+    return "1.4.0";
   }
 }
 
