@@ -83,15 +83,15 @@ const APP_VIEWS = [
     icon: LayoutDashboard,
     badge: "Portfolio & Risk",
     description:
-      "Track portfolio growth, True NAV, Cash & T-Bill Yield (US), and an Action Queue for positions needing attention — with Stage (Age), unified Early/Late Setup badges, Profit-Lock stop ratchets, and benchmark comparisons in USD (Fidelity) or ₹ vs. Nifty 50 (ICICI Direct).",
-    highlights: ["True NAV & Action Queue", "Profit-Lock Stop Ratchets", "US & India Portfolios"],
+      "Track True NAV, Day/Unrealized/Realized P&L, Cash & T-Bill Yield (US), and cash-flow-adjusted benchmark growth ($ / ₹, TWR & India XIRR) — with 6-bucket exposure allocation, an Action Queue, Profit-Lock stop ratchets, and expandable per-position price/stop drawers.",
+    highlights: ["True NAV, TWR & XIRR", "Profit-Lock Stop Ratchets", "Action Queue & Stop Drawer"],
   },
   {
     name: "Screener",
     icon: Activity,
     badge: "Discovery",
     description:
-      "Scan interactive sector rotation matrices (with Stage Age and click-to-filter) and surface unified 7-rule Early & Late Long and US Short setups with live narrowing filters and daily auto-scans across US equities, ETFs, and India NSE Nifty 200.",
+      "Scan interactive US GICS (11 ETFs) and India NSE (9 indices) sector rotation matrices, then discover 7-rule Early (≤8w) & Late Long and US Short setups across $5B+ US equities and Nifty 200 with instant live narrowing filters and daily auto-scans.",
     highlights: ["7-Rule Early & Late Tables", "Live Narrowing Filters", "Click-to-Filter Sectors"],
   },
   {
@@ -99,31 +99,31 @@ const APP_VIEWS = [
     icon: Bookmark,
     badge: "Monitoring & Radar",
     description:
-      "Pair custom watchlists with a strictly technical Market Radar (5-day risers/fallers and unusual volume), mirrored 7-rule Setup pills (Early/Late Long, Short & Neutral) with live counts, and drill-down technical filters.",
-    highlights: ["Technical Market Radar", "Mirrored 7-Rule Setup Pills", "5-Day Movers & Volume"],
+      "Manage US Core/Long/Short and India Long watchlists in one cached, filterable view paired with a 4-tab technical Market Radar (5D risers/fallers & unusual volume up/down), mirrored 7-rule Setup pills, and 10Y Valuation Z-Score filters.",
+    highlights: ["4-Tab Market Radar", "Mirrored 7-Rule Setup Pills", "Multi-List & Z-Score Filters"],
   },
   {
     name: "Deep Dive",
     icon: LineChart,
     badge: "Single Ticker",
     description:
-      "Complete pre-trade audit for any US or NSE symbol: 2 structured summary boxes (Core Setup & Trend + Price, Flow & Context), earnings alerts, $ / ₹ risk sizing, and 6 interactive charts across Setup & Timing (Stage / Price & Vol / GMMA) and 10-Year Macro & Valuation.",
-    highlights: ["2-Box Pre-Trade Audit", "6 Interactive Charts", "Earnings & ATR Risk Sizing"],
+      "Complete pre-trade audit for any US or NSE ticker: held-position context, 2 structured summary boxes (Core Setup & Trend + Price, Flow & Context), Dual RS, fundamentals, earnings warnings, $ / ₹ ATR sizing, and 6 interactive Plotly charts.",
+    highlights: ["2-Box Pre-Trade Audit", "6 Interactive Plotly Charts", "Earnings & ATR Risk Sizing"],
   },
   {
     name: "Trade Audit",
     icon: ClipboardCheck,
-    badge: "Calendar-Month Audit",
+    badge: "Cohort & FIFO Audit",
     description:
-      "Import local Fidelity or ICICI Direct CSVs for broker-synced, calendar-month FIFO performance tables (win rate, payoff/PF, expectancy, net realized P&L), split-adjusted Post-Exit Timing, and Rule Exceptions & Multi-Day Pyramiding.",
-    highlights: ["Calendar-Month FIFO Audit", "Rule Exceptions & Pyramiding", "Post-Exit Timing Matrix"],
+      "Reconcile local US (incl. DRIP & dividend adjustments) or India (Equity & IPO) brokerage CSVs with a Cohort (Entry · Incl. Open) vs. Realized (Exit · Closed) toggle, 4-card Tactical KPI strip, Rule Exceptions, Multi-Day Pyramiding, and Post-Exit Timing.",
+    highlights: ["Cohort & Realized Modes", "Broker Sync & Rule Exceptions", "Post-Exit Timing & Pyramiding"],
   },
   {
     name: "Notepad",
     icon: NotebookPen,
     badge: "Trading Journal",
     description:
-      "Dedicated 3-column journal for Rules, Lessons, and Watchlist notes — isolated per market (US & India), auto-saved locally with rich formatting, timestamps, and one-click Markdown export.",
+      "Dedicated 3-column journal for Rules, Lessons, and Watchlist notes — isolated per market (US & India), auto-saved locally with Bold, bullet/numbered lists, one-click date stamps, and Copy / Markdown (.md) export.",
     highlights: ["Rules, Lessons & Watchlist", "Isolated US & India Notes", "Auto-Save & .md Export"],
   },
   {
@@ -131,51 +131,51 @@ const APP_VIEWS = [
     icon: Settings,
     badge: "Configuration",
     description:
-      "Configure risk-per-trade and max loss caps, target allocations, Screener and Audit thresholds, start dates, inline cash-flow logs, and instant US (Long & Short) / India (Long-Only) switching.",
-    highlights: ["US / India Market Toggle", "Risk & Max-Loss Controls", "Screener & Audit Rules"],
+      "Configure CSV folders (with 15s auto-watch), risk-per-trade and ATR stop/trail rules, category caps and target allocations, watchlists, Auto-Detect Cash-Flow logs (US), and renamed IPO Ticker Symbol maps (India) — applied live without restarting.",
+    highlights: ["US / India Market Toggle", "ATR & Risk Controls", "Auto-Detect Cash Flows & IPO Map"],
   },
 ];
 
 const BUILT_IN_RULES = [
   {
     title: "Unified 7-Rule Setup & Stage Engine",
-    tag: "30W/10W SMA & Mansfield RS",
+    tag: "30W/10W SMA, MRS & GMMA",
     icon: TrendingUp,
     summary:
-      "Evaluates every stock and ETF across 7 core rules — Stage, 10W/30W SMA distance & slopes, MA Stack, Mansfield RS, and Guppy GMMA — into consistent Early/Late Long, Short, or Neutral setups alongside 10-year log-regression Z-Score.",
-    metrics: ["7-Rule Early/Late Setups", "Mansfield RS & Crosses", "10-Yr Log Z-Score"],
+      "Applies smoothed 3-bucket Weekly Weinstein Stages, 10W/30W SMA distance & slopes, MA Stack, 52W Mansfield RS, and Daily GMMA expansion into consistent Early (≤8w) & Late Long/Short/Neutral setups across every tab, plus 520-week log-regression Valuation Z-Score.",
+    metrics: ["7-Rule Early/Late Parity", "52W Mansfield RS & Crosses", "10-Yr Log Z-Score"],
   },
   {
     title: "William O'Neil 25-Day Macro Regime",
     tag: "Distribution & FTD",
     icon: ShieldCheck,
     summary:
-      "Tracks rolling 25-session Distribution Days and Follow-Through Day (FTD) reversals on SPY and Nifty 50 (with volume-reliability safeguards) to adapt market posture and sizing before drawdowns compound.",
+      "Tracks rolling 25-session Distribution Days and Follow-Through Day (FTD) reversals on SPY and Nifty 50 (^NSEI) with volume-reliability safeguards, surfacing live market posture across Dashboard, Screener, Watchlist, and Deep Dive.",
     metrics: ["25-Day Distribution Count", "Follow-Through Day Logic", "SPY & Nifty 50 Regimes"],
   },
   {
     title: "Interactive Sector Rotation",
-    tag: "Leadership & Stage Age",
+    tag: "11 US ETFs & 9 NSE Indices",
     icon: Compass,
     summary:
-      "Ranks US GICS sectors and NSE sectoral indices by relative strength, trend slope, and Stage (Age) with click-to-filter tables so capital stays aligned with institutional leadership.",
+      "Ranks SPY + 11 US GICS sector ETFs and Nifty 50 + 9 NSE sectoral indices as Leader or Lagging by 10W SMA position, slope, Stage (Age), and Mansfield RS — with click-row-to-filter candidate tables.",
     metrics: ["US GICS & NSE Sectors", "Stage (Age) Tracking", "Click-to-Filter Matrix"],
   },
   {
-    title: "GMMA, Price & Volume & Profit-Lock Stops",
+    title: "ATR Sizing, Profit-Lock Ratchets & GMMA",
     tag: "Entries & Risk Ratchets",
     icon: Layers,
     summary:
-      "Pairs daily Guppy EMA ribbons and clean 65-session Price & Volume candlesticks with standardized 14D ATR% sizing, earnings alerts, max-loss-capped initial stops, and peak/trough Profit-Lock trailing ratchets.",
-    metrics: ["Daily GMMA Ribbons", "65-Session Price & Volume", "Peak Profit-Lock Stops"],
+      "Pairs daily Guppy EMA ribbons (3–15 vs 30–60) and clean 65-session Price & Volume candlesticks with ATR% sizing, max-loss-capped stops, earnings warnings, 30W exit guardrails, and one-way 2-tier Profit-Lock trailing stop ratchets.",
+    metrics: ["Daily GMMA & Price/Vol", "2-Tier Profit-Lock Ratchets", "30W Exit Guardrails"],
   },
   {
-    title: "Calendar-Month FIFO, TWR & Campaign Audit",
+    title: "Cohort & FIFO Accounting, TWR & Compliance",
     tag: "Institutional Accounting",
     icon: Calculator,
     summary:
-      "Computes strict lot-level FIFO P&L and cash-flow-adjusted TWR from local Fidelity or ICICI Direct CSVs, paired with calendar-month campaign expectancy and split-adjusted post-exit timing.",
-    metrics: ["Lot-Level FIFO & TWR", "Campaign Payoff & Expectancy", "Post-Exit Timing Matrix"],
+      "Computes dividend-adjusted lot-level FIFO P&L, entry-month Cohort (Realized + Open MTM) scorecards, cash-flow-adjusted TWR & India XIRR benchmarks, automated Rule Exception checks, and split-adjusted Post-Exit Timing.",
+    metrics: ["Cohort & Realized FIFO", "Cash-Flow TWR & XIRR", "Rule Exceptions & Timing"],
   },
 ];
 
@@ -243,14 +243,14 @@ interface CsvSpecGroup {
 
 const CSV_SPEC_GROUPS: CsvSpecGroup[] = [
   {
-    market: "US Mode — Fidelity",
+    market: "US Mode — USD ($)",
     folderHint: "Saves to data/",
     files: [
       {
         filename: "Portfolio_Positions.csv",
         badge: "Required",
         required: true,
-        note: "Open holdings, cash/money market funds (SPAXX**), T-bills, and pending activity.",
+        note: "Open holdings, cash/money market funds, T-bills, and pending activity.",
         columns: [
           "Account name",
           "Symbol",
@@ -288,7 +288,7 @@ const CSV_SPEC_GROUPS: CsvSpecGroup[] = [
     ],
   },
   {
-    market: "India Mode — ICICI Direct",
+    market: "India Mode — NSE (₹)",
     folderHint: "Saves to data/india/",
     files: [
       {
@@ -388,142 +388,110 @@ export default function App() {
 
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+            className="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-slate-600"
           >
             <a href="#views" className="hover:text-slate-900 transition-colors">
               7 Views
             </a>
             <a href="#rules" className="hover:text-slate-900 transition-colors">
-              Built-In Rules
+              Rules
             </a>
             <a href="#setup" className="hover:text-slate-900 transition-colors">
               Setup
             </a>
-            <a href="#resources" className="hover:text-slate-900 transition-colors">
-              Resources
-            </a>
           </nav>
-
-          <a
-            href={USER_GUIDE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-colors"
-          >
-            <BookOpen className="h-3.5 w-3.5 shrink-0" />
-            <span>User Guide</span>
-          </a>
         </div>
       </header>
 
       <main>
-        {/* 1. Split Hero Section */}
-        <section className="hero-glow relative overflow-hidden pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12">
+        {/* 1. Centered Hero Section */}
+        <section className="hero-glow relative overflow-hidden pt-8 pb-10 sm:pt-10 sm:pb-12">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-              {/* Left Column: Brand, Subtitle, Download CTAs & Quiet Links */}
-              <div className="lg:col-span-5 text-left">
-                <div className="flex items-center gap-3.5">
-                  <img
-                    src={ICON_SRC}
-                    alt="Frogger Desktop App Icon"
-                    className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 object-contain drop-shadow-[0_8px_18px_rgba(15,23,42,0.12)]"
-                  />
-                  <div>
-                    <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-none">
-                      Frogger
-                    </h1>
-                    <p className="mt-1 text-base sm:text-lg font-semibold tracking-tight text-brand-500">
-                      Make the Jump.
-                    </p>
-                  </div>
-                </div>
+            <div className="mx-auto max-w-2xl text-center">
+              <div className="inline-flex items-center justify-center gap-3">
+                <img
+                  src={ICON_SRC}
+                  alt="Frogger Desktop App Icon"
+                  className="h-11 w-11 sm:h-12 sm:w-12 shrink-0 object-contain drop-shadow-[0_6px_14px_rgba(15,23,42,0.12)]"
+                />
+                <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-none">
+                  Frogger
+                </h1>
+              </div>
 
-                <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600">
-                  Stock &amp; ETF research, portfolio dashboard, and trading
-                  review — 100% local for US &amp; India markets.
-                </p>
+              <p className="mt-2 text-lg sm:text-xl font-semibold tracking-tight text-brand-500">
+                Make the Jump.
+              </p>
 
-                <div
-                  id="download-link"
-                  className="mt-7 flex flex-col sm:flex-row lg:flex-col gap-2.5 lg:max-w-[300px]"
+              <p className="mt-2.5 text-base sm:text-lg leading-relaxed text-slate-600">
+                Stock &amp; ETF Research, Portfolio Dashboard, &amp; Trading Review
+              </p>
+
+              <div
+                id="download-link"
+                className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3"
+              >
+                {(["mac", "windows"] as const).map((platform) => {
+                  const isPrimary = platform === detectedPlatform;
+                  const isMac = platform === "mac";
+                  return (
+                    <a
+                      key={platform}
+                      href={isMac ? MAC_DOWNLOAD_URL : WIN_INSTALLER_URL}
+                      onClick={() => {
+                        setSetupPlatform(platform);
+                        setDownloadedPlatform(platform);
+                      }}
+                      className={
+                        isPrimary
+                          ? "inline-flex w-full sm:w-auto min-w-[210px] items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white shadow-cta hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
+                          : "inline-flex w-full sm:w-auto min-w-[210px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
+                      }
+                    >
+                      {isMac ? (
+                        <AppleIcon className="h-4 w-4 shrink-0" />
+                      ) : (
+                        <WindowsIcon className="h-4 w-4 shrink-0" />
+                      )}
+                      <span>
+                        {isMac ? "Download for Mac" : "Download for Windows"}
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs sm:text-sm text-slate-500">
+                <a
+                  href={USER_GUIDE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-brand-600 transition-colors"
                 >
-                  {(detectedPlatform === "windows"
-                    ? (["windows", "mac"] as const)
-                    : (["mac", "windows"] as const)
-                  ).map((platform, index) => {
-                    const isPrimary = index === 0;
-                    const isMac = platform === "mac";
-                    return (
-                      <a
-                        key={platform}
-                        href={isMac ? MAC_DOWNLOAD_URL : WIN_INSTALLER_URL}
-                        onClick={() => {
-                          setSetupPlatform(platform);
-                          setDownloadedPlatform(platform);
-                        }}
-                        className={
-                          isPrimary
-                            ? "inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white shadow-cta hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
-                            : "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all"
-                        }
-                      >
-                        {isMac ? (
-                          <AppleIcon className="h-4 w-4 shrink-0" />
-                        ) : (
-                          <WindowsIcon className="h-4 w-4 shrink-0" />
-                        )}
-                        <span>
-                          {isMac
-                            ? "Download for Mac (.zip)"
-                            : "Download for Windows (.exe)"}
-                        </span>
-                      </a>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-5 space-y-2 text-xs text-slate-500">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <BookOpen className="h-3.5 w-3.5 text-brand-500" />
+                  <span>User Guide (PDF)</span>
+                </a>
+                <span aria-hidden="true" className="text-slate-300">
+                  ·
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                  <span>
+                    Safe, unsigned indie app (
                     <a
-                      href={USER_GUIDE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-brand-600 transition-colors"
+                      href="#setup"
+                      className="font-medium text-slate-700 hover:text-brand-600 underline decoration-slate-300 underline-offset-2 transition-colors"
                     >
-                      <BookOpen className="h-3.5 w-3.5 text-brand-500" />
-                      <span>User Guide (PDF)</span>
+                      Setup ↓
                     </a>
-                    <span aria-hidden="true" className="text-slate-300">
-                      ·
-                    </span>
-                    <a
-                      href="#resources"
-                      className="font-medium text-slate-700 hover:text-brand-600 transition-colors"
-                    >
-                      Sample CSVs
-                    </a>
-                  </div>
-
-                  <div className="flex items-center gap-1.5">
-                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                    <span>
-                      Safe, unsigned indie app ·{" "}
-                      <a
-                        href="#setup"
-                        className="font-medium text-slate-700 hover:text-brand-600 underline decoration-slate-300 underline-offset-2 transition-colors"
-                      >
-                        First-launch setup ↓
-                      </a>
-                    </span>
-                  </div>
-                </div>
+                    )
+                  </span>
+                </span>
               </div>
+            </div>
 
-              {/* Right Column: Interactive Screenshot Preview */}
-              <div className="lg:col-span-7">
-                <AppPreview />
-              </div>
+            <div className="mt-8 sm:mt-9">
+              <AppPreview />
             </div>
           </div>
         </section>
@@ -531,7 +499,7 @@ export default function App() {
         {/* 2. The 7 Views Section */}
         <section
           id="views"
-          className="bg-slate-50/60 pt-10 pb-20 sm:pt-12 sm:pb-24"
+          className="border-t border-slate-200/75 bg-slate-50/60 pt-10 pb-20 sm:pt-12 sm:pb-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -553,11 +521,11 @@ export default function App() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
                   <Globe className="h-3.5 w-3.5 text-brand-500" />
-                  US · Fidelity ($) · Long &amp; Short
+                  US ($) · Long &amp; Short
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
                   <Globe className="h-3.5 w-3.5 text-brand-500" />
-                  India · ICICI Direct (₹) · Long-Only
+                  India (₹) · Long-Only
                 </span>
               </div>
             </div>
@@ -992,7 +960,7 @@ export default function App() {
                       Visual Quick-Start &amp; User Guide
                     </h4>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      Step-by-step walkthrough covering how to export Fidelity &amp; ICICI Direct CSVs, all 7 sidebar tabs, daily signals, and keyboard shortcuts.
+                      Step-by-step walkthrough covering how to format and import brokerage CSVs, all 7 sidebar tabs, daily signals, and keyboard shortcuts.
                     </p>
                   </div>
 
@@ -1033,7 +1001,7 @@ export default function App() {
                       Test-Drive with Sample CSVs
                     </h4>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      Try Frogger safely with fictional positions and trades first, or use these minimal CSV templates to format exports from another broker.
+                      Try Frogger safely with fictional positions and trades first, or use these minimal CSV templates to format exports from your brokerage.
                     </p>
                   </div>
 
@@ -1044,7 +1012,7 @@ export default function App() {
                       className="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-brand-600 transition-colors"
                     >
                       <ArrowDownToLine className="h-3.5 w-3.5" />
-                      <span>US — Fidelity (.zip)</span>
+                      <span>US Sample CSVs (.zip)</span>
                     </a>
                     <a
                       href={INDIA_SAMPLE_CSVS_URL}
@@ -1052,7 +1020,7 @@ export default function App() {
                       className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand-300 hover:bg-slate-50 transition-colors"
                     >
                       <ArrowDownToLine className="h-3.5 w-3.5" />
-                      <span>India — ICICI Direct (.zip)</span>
+                      <span>India Sample CSVs (.zip)</span>
                     </a>
                   </div>
                 </div>
@@ -1068,7 +1036,7 @@ export default function App() {
                 >
                   <span className="flex items-center gap-2">
                     <FileSpreadsheet className="h-4 w-4 shrink-0 text-brand-500" />
-                    <span>Using another broker? View required CSV columns</span>
+                    <span>View required CSV columns &amp; format</span>
                   </span>
                   <ChevronDown
                     className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
