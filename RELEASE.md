@@ -57,3 +57,17 @@ Use this when bumping the version number displayed on the website.
 3. **Verify & deploy**:
    - Run `npm run build` to confirm the TypeScript and Vite build succeeds.
    - Commit and push `main` to `origin` (`ravimetric/frogger-web`) to deploy.
+
+---
+
+# Updating Piggy Mac Releases (`/piggy`)
+
+The `/piggy` page links directly to a GitHub Release on `ravimetric/frogger-web` using `"piggyVersion"` in `package.json` (tag format: `piggy-v<PIGGY_VERSION>`, e.g., `piggy-v2.0.0`).
+
+1. Build the self-contained Mac bundle from `/Users/ravinivi/Documents/PiggyApp`:
+   ```bash
+   ./scripts/build-mac-app.sh
+   ```
+   This produces `Piggy.zip` and copies it to `/Users/ravinivi/Documents/FroggerReleases/Piggy.zip`.
+2. On `https://github.com/ravimetric/frogger-web` → **Releases**, create or edit the release tagged `piggy-v2.0.0` (matching `"piggyVersion"` in `package.json`) and attach `Piggy.zip`.
+3. If bumping `piggyVersion`, update `"piggyVersion"` in `package.json`, run `npm run build`, and push `main` to `origin`.

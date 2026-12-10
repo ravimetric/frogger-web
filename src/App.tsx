@@ -39,6 +39,7 @@ const MAC_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Frogger.zip`;
 const WIN_INSTALLER_URL = `${RELEASE_BASE_URL}/Frogger-Setup-x64.exe`;
 const WIN_PORTABLE_URL = `${RELEASE_BASE_URL}/Frogger-Windows-x64.zip`;
 const ICON_SRC = `/frogger-icon.png?v=${ASSET_VERSION}`;
+const PIGGY_ICON_SRC = `/piggy-icon.png?v=${ASSET_VERSION}`;
 const USER_GUIDE_URL = `/Frogger_User_Guide.pdf?v=${ASSET_VERSION}`;
 const US_SAMPLE_CSVS_URL = `/sample_csvs/frogger-sample-csvs-us.zip?v=${ASSET_VERSION}`;
 const INDIA_SAMPLE_CSVS_URL = `/sample_csvs/frogger-sample-csvs-india.zip?v=${ASSET_VERSION}`;
@@ -369,37 +370,61 @@ export default function App() {
     <div className="min-h-screen bg-white text-slate-900">
       {/* Sticky Navbar */}
       <header className="sticky top-0 z-40 border-b border-slate-200/75 bg-white/85 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <a href="#" className="flex items-center gap-2.5 group">
-            <img
-              src={ICON_SRC}
-              alt="Frogger Logo"
-              className="h-7 w-7 object-contain drop-shadow-sm transition-transform group-hover:scale-105"
-            />
-            <div className="flex items-baseline gap-2">
-              <span className="text-base font-bold tracking-tight text-slate-900">
-                Frogger
-              </span>
-              <span className="hidden sm:inline-block font-mono text-xs text-slate-400">
-                {APP_VERSION}
-              </span>
-            </div>
-          </a>
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-5 sm:gap-9 lg:gap-12">
+            <a href="#" className="flex items-center gap-2.5 group shrink-0">
+              <img
+                src={ICON_SRC}
+                alt="Frogger Logo"
+                className="h-7 w-7 object-contain drop-shadow-sm transition-transform group-hover:scale-105"
+              />
+              <div className="flex items-baseline gap-2">
+                <span className="text-base font-bold tracking-tight text-slate-900">
+                  Frogger
+                </span>
+                <span className="hidden sm:inline-block font-mono text-xs text-slate-400">
+                  {APP_VERSION}
+                </span>
+              </div>
+            </a>
 
-          <nav
-            aria-label="Primary"
-            className="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-slate-600"
+            <nav
+              aria-label="Primary"
+              className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-slate-600"
+            >
+              <a href="#views" className="hover:text-slate-900 transition-colors whitespace-nowrap">
+                7 Views
+              </a>
+              <a href="#rules" className="hover:text-slate-900 transition-colors whitespace-nowrap">
+                Rules
+              </a>
+              <a href="#setup" className="hover:text-slate-900 transition-colors whitespace-nowrap">
+                Setup
+              </a>
+            </nav>
+          </div>
+
+          <a
+            href="/piggy/"
+            className="group inline-flex shrink-0 sm:min-w-[215px] items-center justify-between gap-2.5 rounded-xl border border-indigo-200/90 bg-gradient-to-r from-rose-50/80 via-white to-indigo-50/80 px-3 sm:px-3.5 py-1.5 shadow-sm hover:border-indigo-300 hover:shadow-soft focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all"
           >
-            <a href="#views" className="hover:text-slate-900 transition-colors">
-              7 Views
-            </a>
-            <a href="#rules" className="hover:text-slate-900 transition-colors">
-              Rules
-            </a>
-            <a href="#setup" className="hover:text-slate-900 transition-colors">
-              Setup
-            </a>
-          </nav>
+            <div className="flex items-center gap-2.5">
+              <img
+                src={PIGGY_ICON_SRC}
+                alt="Piggy Logo"
+                className="h-7 w-7 rounded-lg object-contain shrink-0 transition-transform group-hover:scale-105"
+              />
+              <div className="text-left">
+                <div className="text-xs font-bold tracking-tight text-slate-900 leading-tight">
+                  Try Piggy
+                </div>
+                <div className="hidden sm:block text-[11px] font-medium text-slate-500 leading-tight">
+                  Our personal finance app
+                </div>
+              </div>
+            </div>
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-indigo-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
         </div>
       </header>
 
