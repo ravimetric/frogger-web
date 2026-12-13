@@ -5,7 +5,7 @@ declare const __AVAILABLE_SCREENSHOTS__: string[];
 declare const __APP_VERSION__: string;
 
 const ASSET_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.4.0";
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.5.0";
 
 type ScreenshotId = "deep-dive" | "screener";
 
@@ -41,7 +41,7 @@ const ALL_SCREENSHOTS: ScreenshotItem[] = [
     market: "India · NSE (₹)",
     src: `/screenshots/screener.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — India Screener · NSE Sector Rotation & Nifty 200",
-    caption: "Nifty 200 — NSE sector rotation, 7-rule Early Longs & live filters",
+    caption: "Nifty 200 — NSE sector rotation, Investor & Trader Longs & range filters",
     icon: Activity,
   },
 ];

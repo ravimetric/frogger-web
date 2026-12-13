@@ -28,7 +28,7 @@ const PIGGY_ASSET_VERSION =
   typeof __PIGGY_VERSION__ !== "undefined" ? __PIGGY_VERSION__ : "2.0.0";
 const PIGGY_VERSION = `v${PIGGY_ASSET_VERSION}`;
 const FROGGER_ASSET_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.4.0";
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.5.0";
 
 const PIGGY_RELEASE_URL = `https://github.com/ravimetric/frogger-web/releases/download/piggy-${PIGGY_VERSION}/Piggy.zip`;
 const PIGGY_ICON_SRC = `/piggy-icon.png?v=${PIGGY_ASSET_VERSION}`;

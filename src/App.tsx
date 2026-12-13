@@ -32,7 +32,7 @@ import { AppPreview } from "./components/AppPreview";
 declare const __APP_VERSION__: string;
 
 const ASSET_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.4.0";
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.5.0";
 const APP_VERSION = `v${ASSET_VERSION}`;
 const RELEASE_BASE_URL = `https://github.com/ravimetric/frogger-web/releases/download/${APP_VERSION}`;
 const MAC_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Frogger.zip`;
@@ -84,7 +84,7 @@ const APP_VIEWS = [
     icon: LayoutDashboard,
     badge: "Portfolio & Risk",
     description:
-      "Track True NAV, Day/Unrealized/Realized P&L, Cash & T-Bill Yield (US), and cash-flow-adjusted benchmark growth ($ / ₹, TWR & India XIRR) — with 6-bucket exposure allocation, an Action Queue, Profit-Lock stop ratchets, and expandable per-position price/stop drawers.",
+      "Track True NAV, Day/Unrealized/Realized P&L, Cash & T-Bill Yield (US), and cash-flow-adjusted benchmark growth ($ / ₹, TWR & India XIRR) — with a 30W Market Regime banner, 6-bucket exposure allocation, Action Queue, Profit-Lock stop ratchets, and expandable price/stop drawers.",
     highlights: ["True NAV, TWR & XIRR", "Profit-Lock Stop Ratchets", "Action Queue & Stop Drawer"],
   },
   {
@@ -92,32 +92,32 @@ const APP_VIEWS = [
     icon: Activity,
     badge: "Discovery",
     description:
-      "Scan interactive US GICS (11 ETFs) and India NSE (9 indices) sector rotation matrices, then discover 7-rule Early (≤8w) & Late Long and US Short setups across $5B+ US equities and Nifty 200 with instant live narrowing filters and daily auto-scans.",
-    highlights: ["7-Rule Early & Late Tables", "Live Narrowing Filters", "Click-to-Filter Sectors"],
+      "Scan US GICS (11 ETFs), Cross-Asset/Breadth/Factor (15 ETFs), and India NSE (9 indices) rotation matrices, then discover Investor & Trader Long and US Short setups across $5B+ US equities and Nifty 200 with per-column range filters, regime-aware Defensives mode, and Stretch/Penalty Box guardrails.",
+    highlights: ["Investor & Trader Buckets", "Cross-Asset & Factor Matrix", "Range & Guardrail Filters"],
   },
   {
     name: "Watchlist",
     icon: Bookmark,
     badge: "Monitoring & Radar",
     description:
-      "Manage US Core/Long/Short and India Long watchlists in one cached, filterable view paired with a 4-tab technical Market Radar (5D risers/fallers & unusual volume up/down), mirrored 7-rule Setup pills, and 10Y Valuation Z-Score filters.",
-    highlights: ["4-Tab Market Radar", "Mirrored 7-Rule Setup Pills", "Multi-List & Z-Score Filters"],
+      "Manage US Core/Long/Short, India Long, built-in Nifty tiers, and auto-tracked Past Holdings in one cached view paired with a 4-tab technical Market Radar (5D risers/fallers & unusual volume), mirrored Investor/Trader Setup pills, and 10Y Valuation Z-Score filters.",
+    highlights: ["4-Tab Market Radar", "Investor/Trader Setup Pills", "Past Holdings & Nifty Tiers"],
   },
   {
     name: "Deep Dive",
     icon: LineChart,
     badge: "Single Ticker",
     description:
-      "Complete pre-trade audit for any US or NSE ticker: held-position context, 2 structured summary boxes (Core Setup & Trend + Price, Flow & Context), Dual RS, fundamentals, earnings warnings, $ / ₹ ATR sizing, and 6 interactive Plotly charts.",
-    highlights: ["2-Box Pre-Trade Audit", "6 Interactive Plotly Charts", "Earnings & ATR Risk Sizing"],
+      "Complete pre-trade audit for any US or NSE ticker: triggered Pre-Trade Guardrails, held-position context, 2 structured summary boxes (Core Setup & Trend + Price, Flow & Context), earnings warnings, $ / ₹ ATR sizing & initial stop levels, fundamentals, and 6 interactive Plotly charts.",
+    highlights: ["Pre-Trade Guardrails & 2-Box Audit", "6 Interactive Plotly Charts", "ATR Sizing & Initial Stops"],
   },
   {
     name: "Trade Audit",
     icon: ClipboardCheck,
     badge: "Cohort & FIFO Audit",
     description:
-      "Reconcile local US (incl. DRIP & dividend adjustments) or India (Equity & IPO) brokerage CSVs with a Cohort (Entry · Incl. Open) vs. Realized (Exit · Closed) toggle, 4-card Tactical KPI strip, Rule Exceptions, Multi-Day Pyramiding, and Post-Exit Timing.",
-    highlights: ["Cohort & Realized Modes", "Broker Sync & Rule Exceptions", "Post-Exit Timing & Pyramiding"],
+      "Reconcile local US (incl. DRIP & dividend adjustments) or India (Equity & IPO) brokerage CSVs with Cohort (Entry · Incl. Open) vs. Realized (Exit · Closed) modes, 2-Strike 30-Day Penalty Box, Quick-Stop Counterfactuals, Rule Exceptions, Multi-Day Pyramiding, and Post-Exit Timing.",
+    highlights: ["Cohort & Realized Modes", "30-Day Penalty Box & Exceptions", "Post-Exit Timing & Pyramiding"],
   },
   {
     name: "Notepad",
@@ -139,44 +139,44 @@ const APP_VIEWS = [
 
 const BUILT_IN_RULES = [
   {
-    title: "Unified 7-Rule Setup & Stage Engine",
+    title: "Unified Investor & Trader Setup Engine",
     tag: "30W/10W SMA, MRS & GMMA",
     icon: TrendingUp,
     summary:
-      "Applies smoothed 3-bucket Weekly Weinstein Stages, 10W/30W SMA distance & slopes, MA Stack, 52W Mansfield RS, and Daily GMMA expansion into consistent Early (≤8w) & Late Long/Short/Neutral setups across every tab, plus 520-week log-regression Valuation Z-Score.",
-    metrics: ["7-Rule Early/Late Parity", "52W Mansfield RS & Crosses", "10-Yr Log Z-Score"],
+      "Classifies every stock and ETF into Investor Long/Short (Stage 2/4 ≤12w) or Trader Long/Short (fresh Guppy expansion ≤6w) across every tab using 3-bucket Weinstein Stages, 10W/30W SMA slopes, 52W Mansfield RS, Sector alignment, and 520-week log-regression Valuation Z-Score.",
+    metrics: ["Investor & Trader Parity", "52W Mansfield RS & Crosses", "10-Yr Log Z-Score"],
   },
   {
-    title: "William O'Neil 25-Day Macro Regime",
-    tag: "Distribution & FTD",
+    title: "3-Regime Market Classifier (30W Macro)",
+    tag: "Bull / Transition / Bear",
     icon: ShieldCheck,
     summary:
-      "Tracks rolling 25-session Distribution Days and Follow-Through Day (FTD) reversals on SPY and Nifty 50 (^NSEI) with volume-reliability safeguards, surfacing live market posture across Dashboard, Screener, Watchlist, and Deep Dive.",
-    metrics: ["25-Day Distribution Count", "Follow-Through Day Logic", "SPY & Nifty 50 Regimes"],
+      "Classifies macro posture into Bull (Stage 2), Transition (Stage 1/3), or Bear (Stage 4) via SPY & QQQ 30W SMA & 4W slopes (and Nifty 50 30W in India) with allocation targets, auto-enabling Defensives-Only screening in Transition/Bear regimes alongside 25-day distribution stats.",
+    metrics: ["SPY, QQQ & Nifty 50 30W", "Bull / Transition / Bear Targets", "Auto Defensives Guardrail"],
   },
   {
-    title: "Interactive Sector Rotation",
-    tag: "11 US ETFs & 9 NSE Indices",
+    title: "Sector, Cross-Asset & Factor Rotation",
+    tag: "Sectors, Macro & Factors",
     icon: Compass,
     summary:
-      "Ranks SPY + 11 US GICS sector ETFs and Nifty 50 + 9 NSE sectoral indices as Leader or Lagging by 10W SMA position, slope, Stage (Age), and Mansfield RS — with click-row-to-filter candidate tables.",
-    metrics: ["US GICS & NSE Sectors", "Stage (Age) Tracking", "Click-to-Filter Matrix"],
+      "Ranks SPY + 11 US GICS sectors, 15 Cross-Asset/Breadth/Factor ETFs (Gold, Copper, Oil, Bonds, DXY, Int'l, IWM/RSP, Momentum/Value/Quality/Low-Vol), and Nifty 50 + 9 NSE indices as Leader or Lagging by 10W slope, Stage (Age), and Mansfield RS.",
+    metrics: ["US GICS & NSE Sectors", "15 Cross-Asset & Factor ETFs", "Click-to-Filter Matrix"],
   },
   {
-    title: "ATR Sizing, Profit-Lock Ratchets & GMMA",
-    tag: "Entries & Risk Ratchets",
+    title: "ATR Sizing, Profit-Lock Ratchets & Guardrails",
+    tag: "Entries, Stops & Guardrails",
     icon: Layers,
     summary:
-      "Pairs daily Guppy EMA ribbons (3–15 vs 30–60) and clean 65-session Price & Volume candlesticks with ATR% sizing, max-loss-capped stops, earnings warnings, 30W exit guardrails, and one-way 2-tier Profit-Lock trailing stop ratchets.",
-    metrics: ["Daily GMMA & Price/Vol", "2-Tier Profit-Lock Ratchets", "30W Exit Guardrails"],
+      "Pairs daily Guppy EMA ribbons (3–15 vs 30–60) and 65-session Price & Volume candlesticks with ATR% sizing, max-loss-capped initial stops, one-way 2-tier Profit-Lock trailing ratchets, 30W exit guardrails, near-earnings alerts, and anti-rubber-band Short Stretch filters.",
+    metrics: ["Daily GMMA & Price/Vol", "2-Tier Profit-Lock Ratchets", "Stretch & Earnings Guardrails"],
   },
   {
-    title: "Cohort & FIFO Accounting, TWR & Compliance",
+    title: "Cohort & FIFO Audit, Penalty Box & TWR",
     tag: "Institutional Accounting",
     icon: Calculator,
     summary:
-      "Computes dividend-adjusted lot-level FIFO P&L, entry-month Cohort (Realized + Open MTM) scorecards, cash-flow-adjusted TWR & India XIRR benchmarks, automated Rule Exception checks, and split-adjusted Post-Exit Timing.",
-    metrics: ["Cohort & Realized FIFO", "Cash-Flow TWR & XIRR", "Rule Exceptions & Timing"],
+      "Computes dividend-adjusted FIFO P&L, entry-month Cohort (Realized + Open MTM) scorecards, cash-flow-adjusted TWR & India XIRR benchmarks, a 2-Strike 30-Day Penalty Box cooldown, Quick-Stop Counterfactuals, Rule Exceptions, and split-adjusted Post-Exit Timing.",
+    metrics: ["Cohort & Realized FIFO", "30-Day Penalty Box", "Cash-Flow TWR & XIRR"],
   },
 ];
 
