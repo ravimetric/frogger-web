@@ -5,7 +5,7 @@ declare const __AVAILABLE_SCREENSHOTS__: string[];
 declare const __APP_VERSION__: string;
 
 const ASSET_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.5.0";
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "2.0.0";
 
 type ScreenshotId = "deep-dive" | "screener";
 
@@ -30,7 +30,7 @@ const ALL_SCREENSHOTS: ScreenshotItem[] = [
     market: "US · USD ($)",
     src: `/screenshots/deep-dive.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — Deep Dive · Eli Lilly (LLY) · US Market",
-    caption: "Eli Lilly (LLY) — 2-box setup audit, trend signals & 10-yr valuation",
+    caption: "Eli Lilly (LLY) — 2-box setup audit, fixed 5.0% stop & 10-yr valuation",
     icon: LineChart,
   },
   {
@@ -41,7 +41,7 @@ const ALL_SCREENSHOTS: ScreenshotItem[] = [
     market: "India · NSE (₹)",
     src: `/screenshots/screener.png?v=${ASSET_VERSION}`,
     windowTitle: "Frogger — India Screener · NSE Sector Rotation & Nifty 200",
-    caption: "Nifty 200 — NSE sector rotation, Investor & Trader Longs & range filters",
+    caption: "Nifty 200 — NSE sector rotation, Entry Quality ranking & live filters",
     icon: Activity,
   },
 ];

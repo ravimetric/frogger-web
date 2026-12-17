@@ -32,7 +32,7 @@ import { AppPreview } from "./components/AppPreview";
 declare const __APP_VERSION__: string;
 
 const ASSET_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.5.0";
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "2.0.0";
 const APP_VERSION = `v${ASSET_VERSION}`;
 const RELEASE_BASE_URL = `https://github.com/ravimetric/frogger-web/releases/download/${APP_VERSION}`;
 const MAC_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Frogger.zip`;
@@ -84,40 +84,40 @@ const APP_VIEWS = [
     icon: LayoutDashboard,
     badge: "Portfolio & Risk",
     description:
-      "Track True NAV, Day/Unrealized/Realized P&L, Cash & T-Bill Yield (US), and cash-flow-adjusted benchmark growth ($ / ₹, TWR & India XIRR) — with a 30W Market Regime banner, 6-bucket exposure allocation, Action Queue, Profit-Lock stop ratchets, and expandable price/stop drawers.",
-    highlights: ["True NAV, TWR & XIRR", "Profit-Lock Stop Ratchets", "Action Queue & Stop Drawer"],
+      "Track True NAV, Day/Unrealized/Realized P&L, T-Bills vs. Cash & Yield (US), and cash-flow-adjusted benchmark growth ($ / ₹, TWR & India XIRR) — with a 30W Market Regime banner, 6-bucket allocation, Action Queue, unified 4-sleeve stop/add signals (ADD-N shares, ADD-10000, ProfitLock), and expandable price/stop drawers.",
+    highlights: ["True NAV, TWR & XIRR", "4-Sleeve Stop & Add Signals", "T-Bills & ProfitLock Drawer"],
   },
   {
     name: "Screener",
     icon: Activity,
     badge: "Discovery",
     description:
-      "Scan US GICS (11 ETFs), Cross-Asset/Breadth/Factor (15 ETFs), and India NSE (9 indices) rotation matrices, then discover Investor & Trader Long and US Short setups across $5B+ US equities and Nifty 200 with per-column range filters, regime-aware Defensives mode, and Stretch/Penalty Box guardrails.",
-    highlights: ["Investor & Trader Buckets", "Cross-Asset & Factor Matrix", "Range & Guardrail Filters"],
+      "Scan US GICS (11 ETFs), Cross-Asset/Breadth/Factor (15 ETFs), and India NSE (9 indices) rotation matrices, then rank Investor & Trader Long and US Short setups across $5B+ US equities and Nifty 200 by Best Entry Quality with U/D Vol, Dual RS, Defensives Only (US & India), Earnings & Penalty Box filters, and Top-N caps.",
+    highlights: ["Best Entry Quality Rank", "Investor & Trader Buckets", "US & India Defensives & Filters"],
   },
   {
     name: "Watchlist",
     icon: Bookmark,
     badge: "Monitoring & Radar",
     description:
-      "Manage US Core/Long/Short, India Long, built-in Nifty tiers, and auto-tracked Past Holdings in one cached view paired with a 4-tab technical Market Radar (5D risers/fallers & unusual volume), mirrored Investor/Trader Setup pills, and 10Y Valuation Z-Score filters.",
-    highlights: ["4-Tab Market Radar", "Investor/Trader Setup Pills", "Past Holdings & Nifty Tiers"],
+      "Manage US Core/Long/Short, India Long, built-in Nifty tiers, and auto-tracked Past Holdings in one cached view paired with a 4-tab technical Market Radar (5D risers/fallers & unusual volume), mirrored Investor/Trader Setup pills, 30-day Penalty Box badges (US & India), and 10Y Valuation Z-Score filters.",
+    highlights: ["4-Tab Market Radar", "Setup Pills & Penalty Box", "Past Holdings & Nifty Tiers"],
   },
   {
     name: "Deep Dive",
     icon: LineChart,
     badge: "Single Ticker",
     description:
-      "Complete pre-trade audit for any US or NSE ticker: triggered Pre-Trade Guardrails, held-position context, 2 structured summary boxes (Core Setup & Trend + Price, Flow & Context), earnings warnings, $ / ₹ ATR sizing & initial stop levels, fundamentals, and 6 interactive Plotly charts.",
-    highlights: ["Pre-Trade Guardrails & 2-Box Audit", "6 Interactive Plotly Charts", "ATR Sizing & Initial Stops"],
+      "Complete pre-trade audit for any US or NSE ticker: 2 structured summary boxes (Core Setup & Trend + Price, Flow & Context with fixed 5.0% Initial Stop), Guardrail banners (Earnings Ban, US & India Penalty Box, New IPO <30d, Bear Non-Def Long, Weekend Short Risk), Dual RS, fundamentals, and 6 interactive Plotly charts.",
+    highlights: ["Fixed 5.0% Initial Stop", "6 Interactive Plotly Charts", "Earnings & Penalty Guardrails"],
   },
   {
     name: "Trade Audit",
     icon: ClipboardCheck,
     badge: "Cohort & FIFO Audit",
     description:
-      "Reconcile local US (incl. DRIP & dividend adjustments) or India (Equity & IPO) brokerage CSVs with Cohort (Entry · Incl. Open) vs. Realized (Exit · Closed) modes, 2-Strike 30-Day Penalty Box, Quick-Stop Counterfactuals, Rule Exceptions, Multi-Day Pyramiding, and Post-Exit Timing.",
-    highlights: ["Cohort & Realized Modes", "30-Day Penalty Box & Exceptions", "Post-Exit Timing & Pyramiding"],
+      "Reconcile local US (incl. DRIP & dividend adjustments) or India (Equity & IPO) brokerage CSVs with Cohort (Entry · Incl. Open) vs. Realized (Exit · Closed) modes, 2-Strike 30-Day Penalty Box (US & India), Quick-Stop Counterfactuals, Rule Exceptions (Bad Entries/Adds vs. last buy, Stop Leaks <−7%, Rule Flags), Multi-Day Pyramiding, and Post-Exit Timing.",
+    highlights: ["Cohort & Realized Modes", "Stop Leaks & 30d Penalty Box", "Post-Exit Timing & Pyramiding"],
   },
   {
     name: "Notepad",
@@ -132,8 +132,8 @@ const APP_VIEWS = [
     icon: Settings,
     badge: "Configuration",
     description:
-      "Configure CSV folders (with 15s auto-watch), risk-per-trade and ATR stop/trail rules, category caps and target allocations, watchlists, Auto-Detect Cash-Flow logs (US), and renamed IPO Ticker Symbol maps (India) — applied live without restarting.",
-    highlights: ["US / India Market Toggle", "ATR & Risk Controls", "Auto-Detect Cash Flows & IPO Map"],
+      "Configure CSV folders (with 15s auto-watch), price-based Tactical stop/lock/trail rules (5% / +5% / 10%), +5% vs. last buy adds (50% opening shares), $10k Core weekly DCA, Stage & Screener params, 30W buffers, position caps (5% US / 15% India / 20% Core), watchlists, Cash-Flow logs (US), and IPO maps (India) — applied live.",
+    highlights: ["Price-Based 5%/5%/10% Stops", "4-Sleeve Caps & Core DCA", "Cash Flows & IPO Symbol Map"],
   },
 ];
 
@@ -143,16 +143,16 @@ const BUILT_IN_RULES = [
     tag: "30W/10W SMA, MRS & GMMA",
     icon: TrendingUp,
     summary:
-      "Classifies every stock and ETF into Investor Long/Short (Stage 2/4 ≤12w) or Trader Long/Short (fresh Guppy expansion ≤6w) across every tab using 3-bucket Weinstein Stages, 10W/30W SMA slopes, 52W Mansfield RS, Sector alignment, and 520-week log-regression Valuation Z-Score.",
-    metrics: ["Investor & Trader Parity", "52W Mansfield RS & Crosses", "10-Yr Log Z-Score"],
+      "Classifies and ranks every stock and ETF by Entry Quality into Investor Long/Short (Stage 2/4 ≤12w) or Trader Long/Short (fresh Guppy expansion ≤6w) across every tab using 3-bucket Weinstein Stages, 10W/30W SMA slopes, 52W Mansfield RS, Sector alignment, and 520-week log-regression Valuation Z-Score.",
+    metrics: ["Best Entry Quality Rank", "52W Mansfield RS & Crosses", "10-Yr Log Z-Score"],
   },
   {
     title: "3-Regime Market Classifier (30W Macro)",
     tag: "Bull / Transition / Bear",
     icon: ShieldCheck,
     summary:
-      "Classifies macro posture into Bull (Stage 2), Transition (Stage 1/3), or Bear (Stage 4) via SPY & QQQ 30W SMA & 4W slopes (and Nifty 50 30W in India) with allocation targets, auto-enabling Defensives-Only screening in Transition/Bear regimes alongside 25-day distribution stats.",
-    metrics: ["SPY, QQQ & Nifty 50 30W", "Bull / Transition / Bear Targets", "Auto Defensives Guardrail"],
+      "Classifies macro posture into Bull (Stage 2), Transition (Stage 1/3), or Bear (Stage 4) via SPY & QQQ 30W SMA & 4W slopes (and Nifty 50 30W in India) with allocation targets, enforcing Defensives-Only screening in Transition/Bear regimes across both US & India alongside 25-day distribution stats.",
+    metrics: ["SPY, QQQ & Nifty 50 30W", "Bull / Transition / Bear Targets", "US & India Defensives Guardrail"],
   },
   {
     title: "Sector, Cross-Asset & Factor Rotation",
@@ -163,20 +163,20 @@ const BUILT_IN_RULES = [
     metrics: ["US GICS & NSE Sectors", "15 Cross-Asset & Factor ETFs", "Click-to-Filter Matrix"],
   },
   {
-    title: "ATR Sizing, Profit-Lock Ratchets & Guardrails",
-    tag: "Entries, Stops & Guardrails",
+    title: "Unified 4-Sleeve Stops, Adds & Guardrails",
+    tag: "Price-Based 5% / +5% / 10%",
     icon: Layers,
     summary:
-      "Pairs daily Guppy EMA ribbons (3–15 vs 30–60) and 65-session Price & Volume candlesticks with ATR% sizing, max-loss-capped initial stops, one-way 2-tier Profit-Lock trailing ratchets, 30W exit guardrails, near-earnings alerts, and anti-rubber-band Short Stretch filters.",
-    metrics: ["Daily GMMA & Price/Vol", "2-Tier Profit-Lock Ratchets", "Stretch & Earnings Guardrails"],
+      "Price-based 2-step Tactical stops anchored to opening-day first buy (5% initial stop → at +5% gain, lock at first buy and trail 10% off peak/trough), +5% vs. last-buy pyramiding (50% opening-day shares), Core ±2% 30W hysteresis with $10k/wk DCA, strict 30W exits, Earnings bans, and Short Stretch / Weekend Risk guardrails.",
+    metrics: ["5% First-Buy Stop → 10% Trail", "+5% Last-Buy Pyramiding", "Core ±2% 30W & $10k DCA"],
   },
   {
     title: "Cohort & FIFO Audit, Penalty Box & TWR",
     tag: "Institutional Accounting",
     icon: Calculator,
     summary:
-      "Computes dividend-adjusted FIFO P&L, entry-month Cohort (Realized + Open MTM) scorecards, cash-flow-adjusted TWR & India XIRR benchmarks, a 2-Strike 30-Day Penalty Box cooldown, Quick-Stop Counterfactuals, Rule Exceptions, and split-adjusted Post-Exit Timing.",
-    metrics: ["Cohort & Realized FIFO", "30-Day Penalty Box", "Cash-Flow TWR & XIRR"],
+      "Computes dividend-adjusted FIFO P&L, entry-month Cohort (Realized + Open MTM) scorecards, cash-flow-adjusted TWR & India XIRR benchmarks, a US & India 2-Strike 30-Day Penalty Box, Stop Leak (<−7%) & Bad Add checks, Quick-Stop Counterfactuals, and split-adjusted Post-Exit Timing.",
+    metrics: ["Cohort & Realized FIFO", "US & India 30d Penalty Box", "Stop Leaks, TWR & XIRR"],
   },
 ];
 
