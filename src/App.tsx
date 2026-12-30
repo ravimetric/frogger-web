@@ -32,7 +32,7 @@ import { AppPreview } from "./components/AppPreview";
 declare const __APP_VERSION__: string;
 
 const ASSET_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "2.0.0";
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "2.1.0";
 const APP_VERSION = `v${ASSET_VERSION}`;
 const RELEASE_BASE_URL = `https://github.com/ravimetric/frogger-web/releases/download/${APP_VERSION}`;
 const MAC_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Frogger.zip`;
@@ -84,40 +84,40 @@ const APP_VIEWS = [
     icon: LayoutDashboard,
     badge: "Portfolio & Risk",
     description:
-      "Track True NAV, Day/Unrealized/Realized P&L, T-Bills vs. Cash & Yield (US), and cash-flow-adjusted benchmark growth ($ / ₹, TWR & India XIRR) — with a 30W Market Regime banner, 6-bucket allocation, Action Queue, unified 4-sleeve stop/add signals (ADD-N shares, ADD-10000, ProfitLock), and expandable price/stop drawers.",
-    highlights: ["True NAV, TWR & XIRR", "4-Sleeve Stop & Add Signals", "T-Bills & ProfitLock Drawer"],
+      "Track True NAV, Day/Unrealized/Realized P&L, Cash & T-Bill Yield (US), Total Open Risk (incl. Core & Strategic 30W − 2% exits), and cash-flow-adjusted benchmark growth ($ / ₹, TWR & India XIRR) — with a 30W Market Regime banner, 5-bucket US allocation, US & India Category tags, Action Queue (with co-visible ADD & Earnings Near), and expandable price/stop drawers.",
+    highlights: ["True NAV, TWR & XIRR", "Total Open Risk & Signals", "US & India Strategic Parity"],
   },
   {
     name: "Screener",
     icon: Activity,
     badge: "Discovery",
     description:
-      "Scan US GICS (11 ETFs), Cross-Asset/Breadth/Factor (15 ETFs), and India NSE (9 indices) rotation matrices, then rank Investor & Trader Long and US Short setups across $5B+ US equities and Nifty 200 by Best Entry Quality with U/D Vol, Dual RS, Defensives Only (US & India), Earnings & Penalty Box filters, and Top-N caps.",
-    highlights: ["Best Entry Quality Rank", "Investor & Trader Buckets", "US & India Defensives & Filters"],
+      "Scan US GICS (11 ETFs), Cross-Asset/Breadth/Factor (15 ETFs), and India NSE (9 indices) rotation matrices, then rank Strategic Long (5Y Quality Gate), Tactical Long, and strictly-Tactical US Short setups across $5B+ US equities and Nifty 200 by Best Entry Quality — with Structure (HH/HL) & Coil (VDU) filters, Leading/Lagging toggles, Defensives Only, Hide Rubber-Bands, and Penalty Box filters.",
+    highlights: ["5Y Quality Gate Routing", "Structure & Coil Filters", "Strategic & Tactical Tables"],
   },
   {
     name: "Watchlist",
     icon: Bookmark,
     badge: "Monitoring & Radar",
     description:
-      "Manage US Core/Long/Short, India Long, built-in Nifty tiers, and auto-tracked Past Holdings in one cached view paired with a 4-tab technical Market Radar (5D risers/fallers & unusual volume), mirrored Investor/Trader Setup pills, 30-day Penalty Box badges (US & India), and 10Y Valuation Z-Score filters.",
-    highlights: ["4-Tab Market Radar", "Setup Pills & Penalty Box", "Past Holdings & Nifty Tiers"],
+      "Combine auto-synced live holdings tabs (Current Core/Long/Short in US, Current Long in India, plus Past Holdings) and editable watchlists in one cached view — paired with a 4-tab Market Radar (5D movers & volume spikes), Strategic/Tactical setup pills, Structure & Coil filters, 30-day Penalty Box badges (US & India), and 10Y Valuation Z-Score filters.",
+    highlights: ["Auto-Synced Live Holdings", "4-Tab Market Radar", "Structure, Coil & Penalty Box"],
   },
   {
     name: "Deep Dive",
     icon: LineChart,
     badge: "Single Ticker",
     description:
-      "Complete pre-trade audit for any US or NSE ticker: 2 structured summary boxes (Core Setup & Trend + Price, Flow & Context with fixed 5.0% Initial Stop), Guardrail banners (Earnings Ban, US & India Penalty Box, New IPO <30d, Bear Non-Def Long, Weekend Short Risk), Dual RS, fundamentals, and 6 interactive Plotly charts.",
-    highlights: ["Fixed 5.0% Initial Stop", "6 Interactive Plotly Charts", "Earnings & Penalty Guardrails"],
+      "Complete pre-trade audit for any US or NSE ticker: 2 summary boxes (Swing Structure, Tightness/Coil, fixed 5.0% Initial Stop, Profit Margin & 5Y Quality Gate), Guardrail banners (Earnings, Penalty Box, <30d IPO, Bear Non-Def Long, Weekend Short Risk), and 6 Plotly charts — with 50D Avg Vol plus toggleable Swings, AVWAP & Vol Profile (POC) on Daily Price & Volume.",
+    highlights: ["5Y Quality Gate & 5% Stop", "Swings, AVWAP & Vol Profile", "Guardrails & 6 Plotly Charts"],
   },
   {
     name: "Trade Audit",
     icon: ClipboardCheck,
     badge: "Cohort & FIFO Audit",
     description:
-      "Reconcile local US (incl. DRIP & dividend adjustments) or India (Equity & IPO) brokerage CSVs with Cohort (Entry · Incl. Open) vs. Realized (Exit · Closed) modes, 2-Strike 30-Day Penalty Box (US & India), Quick-Stop Counterfactuals, Rule Exceptions (Bad Entries/Adds vs. last buy, Stop Leaks <−7%, Rule Flags), Multi-Day Pyramiding, and Post-Exit Timing.",
-    highlights: ["Cohort & Realized Modes", "Stop Leaks & 30d Penalty Box", "Post-Exit Timing & Pyramiding"],
+      "Reconcile local US (incl. DRIP & dividends) or India (Equity & IPO) broker CSVs with full US & India Strategic + Tactical parity: Cohort vs. Realized FIFO scorecards, Tactical Stop Leaks (<−7%) separated from Strategic 30W ± 2% exceptions, strictly-Tactical US short audits, 2-Strike 30-Day Penalty Box, Rule Flags, pyramiding, and Post-Exit Timing.",
+    highlights: ["US & India Strategic Parity", "Stop Leaks & 30W ± 2% Audit", "30d Penalty Box & Timing"],
   },
   {
     name: "Notepad",
@@ -132,19 +132,19 @@ const APP_VIEWS = [
     icon: Settings,
     badge: "Configuration",
     description:
-      "Configure CSV folders (with 15s auto-watch), price-based Tactical stop/lock/trail rules (5% / +5% / 10%), +5% vs. last buy adds (50% opening shares), $10k Core weekly DCA, Stage & Screener params, 30W buffers, position caps (5% US / 15% India / 20% Core), watchlists, Cash-Flow logs (US), and IPO maps (India) — applied live.",
-    highlights: ["Price-Based 5%/5%/10% Stops", "4-Sleeve Caps & Core DCA", "Cash Flows & IPO Symbol Map"],
+      "Configure CSV folders (15s auto-watch), single-source-of-truth Tactical stops (5% / +5% / 10%) and +5% adds (50% opening shares) shared by Dashboard & Audit, $10k Core weekly DCA, Core & Strategic 30W Buffers (2%), US & India Strategic lists, Stage & Screener params, watchlists, Cash-Flow logs (US), and IPO maps (India) — zero artificial position caps.",
+    highlights: ["Single-Source 5%/5%/10% Rules", "US & India Strategic Lists", "Zero Caps · Core DCA & Maps"],
   },
 ];
 
 const BUILT_IN_RULES = [
   {
-    title: "Unified Investor & Trader Setup Engine",
-    tag: "30W/10W SMA, MRS & GMMA",
+    title: "Strategic & Tactical Setup Engine",
+    tag: "5Y Quality Gate & Structure",
     icon: TrendingUp,
     summary:
-      "Classifies and ranks every stock and ETF by Entry Quality into Investor Long/Short (Stage 2/4 ≤12w) or Trader Long/Short (fresh Guppy expansion ≤6w) across every tab using 3-bucket Weinstein Stages, 10W/30W SMA slopes, 52W Mansfield RS, Sector alignment, and 520-week log-regression Valuation Z-Score.",
-    metrics: ["Best Entry Quality Rank", "52W Mansfield RS & Crosses", "10-Yr Log Z-Score"],
+      "Routes every stock and ETF into Strategic Long (Stage 2 ≤12w + trailing 5Y Quality Gate beating SPY/Nifty 50 with ≥4/5 green years, worst ≥−25%, ATR ≤4%, Rev/PM & 10Y Z checks), Tactical Long (fresh GMMA ≤6w or Stage 2 fallback), or strictly-Tactical US Shorts — ranked by Entry Quality with Swing Structure (HH/HL) & Coil (VDU) timing.",
+    metrics: ["5Y Strategic Quality Gate", "Swing Structure & Coil/VDU", "AVWAP & Vol Profile (POC)"],
   },
   {
     title: "3-Regime Market Classifier (30W Macro)",
@@ -163,20 +163,20 @@ const BUILT_IN_RULES = [
     metrics: ["US GICS & NSE Sectors", "15 Cross-Asset & Factor ETFs", "Click-to-Filter Matrix"],
   },
   {
-    title: "Unified 4-Sleeve Stops, Adds & Guardrails",
+    title: "Unified Buckets, Stops, Adds & Open Risk",
     tag: "Price-Based 5% / +5% / 10%",
     icon: Layers,
     summary:
-      "Price-based 2-step Tactical stops anchored to opening-day first buy (5% initial stop → at +5% gain, lock at first buy and trail 10% off peak/trough), +5% vs. last-buy pyramiding (50% opening-day shares), Core ±2% 30W hysteresis with $10k/wk DCA, strict 30W exits, Earnings bans, and Short Stretch / Weekend Risk guardrails.",
-    metrics: ["5% First-Buy Stop → 10% Trail", "+5% Last-Buy Pyramiding", "Core ±2% 30W & $10k DCA"],
+      "Tactical (US & India Long + all US Shorts): 5% initial stop off first buy → at +5%, lock at first buy & trail 10% (ProfitLock) + strict 30W exit. Strategic (US & India) & Core ETFs (US): 30W − 2% buffer exit included in Total Open Risk, +5% last-buy pyramiding (50% opening shares), $10k/wk Core DCA, zero single-ticker caps, and Earnings / Weekend Short guardrails.",
+    metrics: ["5% First-Buy → 10% ProfitLock", "30W − 2% Core & Strategic Risk", "Zero Caps · +5% Pyramiding"],
   },
   {
     title: "Cohort & FIFO Audit, Penalty Box & TWR",
     tag: "Institutional Accounting",
     icon: Calculator,
     summary:
-      "Computes dividend-adjusted FIFO P&L, entry-month Cohort (Realized + Open MTM) scorecards, cash-flow-adjusted TWR & India XIRR benchmarks, a US & India 2-Strike 30-Day Penalty Box, Stop Leak (<−7%) & Bad Add checks, Quick-Stop Counterfactuals, and split-adjusted Post-Exit Timing.",
-    metrics: ["Cohort & Realized FIFO", "US & India 30d Penalty Box", "Stop Leaks, TWR & XIRR"],
+      "Computes dividend-adjusted FIFO P&L with US & India Strategic + Tactical parity, entry-month Cohort (Realized + Open MTM) scorecards, cash-flow-adjusted TWR & India XIRR benchmarks, 2-Strike 30-Day Penalty Box cooldowns, Tactical Stop Leaks (<−7%) separated from Strategic 30W ± 2% compliance, Quick-Stop Counterfactuals, and split-adjusted Post-Exit Timing.",
+    metrics: ["US & India Strategic Parity", "Stop Leaks & 30W ± 2% Checks", "30d Penalty Box, TWR & XIRR"],
   },
 ];
 
@@ -293,19 +293,17 @@ const CSV_SPEC_GROUPS: CsvSpecGroup[] = [
     folderHint: "Saves to data/india/",
     files: [
       {
-        filename: "DematHoldings.csv",
-        badge: "Required",
+        filename: "Eqportfolio.csv",
+        badge: "Required · Preferred",
         required: true,
-        note: "Current Demat holdings (Sovereign Gold Bonds SGB* / IN00* are auto-excluded).",
+        note: "Current Equity Portfolio from ICICI Direct (legacy DematHoldings.csv also supported; Sovereign Gold Bonds SGB* / IN00* are auto-excluded).",
         columns: [
-          "Stock Name",
-          "Stock",
-          "ISIN",
-          "Allocated Quantity",
-          "Blocked for Trade",
-          "Block For Margin",
-          "Current Market Price",
+          "Symbol",
+          "Qty",
+          "Avg.Price",
+          "LTP",
           "Market Value",
+          "ISIN",
         ],
       },
       {
@@ -325,10 +323,25 @@ const CSV_SPEC_GROUPS: CsvSpecGroup[] = [
         ],
       },
       {
+        filename: "OrderBook.csv",
+        badge: "Optional · Live T+0",
+        required: false,
+        note: "Today's intraday OrderBook for same-day visibility before T+1 settlement (Executed > 0 fills overlaid & auto-deduplicated once settled).",
+        columns: [
+          "Date",
+          "Stock",
+          "Buy/Sell",
+          "Executed",
+          "Price",
+          "Status",
+          "Order Ref.",
+        ],
+      },
+      {
         filename: "orderBook_IPO_*.csv",
         badge: "Optional · IPOs only",
         required: false,
-        note: "IPO order book (Executed rows reconcile against DematHoldings.csv).",
+        note: "IPO order book (Executed rows reconcile against holdings CSV; map renamed tickers in Settings).",
         columns: ["COMP NAME", "STATUS DESC", "Amount Payable", "Order Date"],
       },
     ],
